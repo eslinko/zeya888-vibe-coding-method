@@ -34,7 +34,7 @@
 | `$executionSkillPrimary`  | `execution_skill_primary` в profiles (напр. `python-pro`, `react-expert`)                                                                                                                                         |
 | `$executionSkillPath`     | `execution_skill_path` в profiles — путь к execution SKILL.md                                                                                                                                                     |
 | `$executionSkillDeclared` | строка для task README: `Skill declared: $executionSkillPrimary` (или fallback из profile / README таска)                                                                                                         |
-| `$p13Appendix`            | operator contract §6/§7 P1.3 (`spa` / `identity` / `scripts` / `capybara` / `landing` / `zeya888` / `arweave` / `dogestonia` / `aibridge` / `zeya888-brand` / `threads` / `floou` / `alvasar-backend` / `alvasar-ui` / `alvasar-gpt` / `telegram` / `amanita-bot` / `amanita-contracts` / `amanita-scripts` / `amanita-arweave`) — epic naming, materialize rules                                                                                         |
+| `$p13Appendix`            | operator contract §6/§7 P1.3 (`spa` / `identity` / `scripts` / `capybara` / `landing` / `zeya888` / `arweave` / `dogestonia` / `aibridge` / `zeya888-brand` / `threads` / `floou` / `alvasar-backend` / `alvasar-ui` / `alvasar-gpt` / `telegram` / `amanita-bot` / `amanita-contracts` / `amanita-scripts` / `amanita-arweave` / `connector` / `amanita-system`) — epic naming, materialize rules                                                                                         |
 | `$scope`                  | display-label scope of work для dashboard (напр. `MVP`); вход оператора в [`build-scope-dashboard-prompt.md`](../workflow/build-scope-dashboard-prompt.md)                                                       |
 | `$scopeId`                | lowercase slug от `$scope` (`MVP` → `mvp`) — имя файла snapshot                                                                                                                                                   |
 | `$dashboardFile`          | `{focus_folder}/docs/tasks/{project}-{scopeId}-dashboard.md` (всегда `docs/tasks/`, не `analysis/tasks`)                                                                                                          |
@@ -298,6 +298,28 @@
 | Окно flat       | `--write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`)                      |
 | Pipeline        | `amanita/arweave-uploader/docs/tasks/amanita-arweave-story-execution-pipeline.md`                                      |
 | Layout          | nested peer monorepo under `amanita/` — not client tenancy                                              |
+
+
+|                 | `connector` (Vite+TS+Vitest+Playwright+viem — focus `doge-connector/`; alias ≠ folder)                      |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| `$planFile`     | `.cursor/plans/Connector_builder.plan.md`                                                       |
+| `$tasksRoot`    | `doge-connector/docs/tasks`                                                                               |
+| `$storyFile`    | напр. `…/backlog-stories/…/STORY-CONN-*.md` (`input_mode=backlog_story`)                            |
+| `$backlogIndex` | `doge-connector/docs/tasks/backlog-stories/INDEX.md`                                                      |
+| Окно flat       | `--write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`)                      |
+| Pipeline        | `doge-connector/docs/tasks/connector-story-execution-pipeline.md`                                      |
+| Layout          | flat peer `doge-connector/` (own nested `.git`)                                              |
+
+
+|                 | `amanita-system` (WordPress/WooCommerce LLM kit — focus `clients/`; ≠ blockchain amanita-*; Alvasar OOS)                      |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| `$planFile`     | `.cursor/plans/Amanita-system_builder.plan.md`                                                       |
+| `$tasksRoot`    | `clients/tasks`                                                                               |
+| `$storyFile`    | напр. `…/backlog-stories/…/STORY-AMS-*.md` (`input_mode=backlog_story`)                            |
+| `$backlogIndex` | `clients/tasks/backlog-stories/INDEX.md`                                                      |
+| Окно flat       | `--write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`)                      |
+| Pipeline        | `clients/tasks/amanita-system-story-execution-pipeline.md`                                      |
+| Layout          | kit repo `clients/` (own nested `.git`); tasks_dir override (no `clients/docs/`)                                              |
 
 
 ---
@@ -644,6 +666,8 @@ SSOT: guides/builder-artifact-dates.md
 | `amanita-contracts` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-contracts --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 | `amanita-scripts` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-scripts --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 | `amanita-arweave` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-arweave --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
+| `connector` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project connector --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
+| `amanita-system` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-system --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 
 
 1. В stdout после `ok build-window`: `**build_window_abs:`** / `**vscode_file_uri:`** — открыть из терминала (Cmd+click); `**quick_open_basename:`** или `**quick_open_pointer:`** (`latest-cursor-build-window.md` в `*-active-packages/`) — для **Cmd+P**; `**cursor_attach:`** — для P3. Symlink обновляется при каждой генерации. **Не** вставлять путь в Go-to-File целиком — `GPT UI/…` обрезается до `UI/docs/…`.

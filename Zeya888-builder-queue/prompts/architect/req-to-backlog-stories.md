@@ -10,6 +10,8 @@
 
 **Advisory (не hard-STOP):** если REQ prefer SSR / `dist` start и Git-owned non-JS (schemas/assets via FS), а linked tech-architecture ещё нет — сначала [`target-tech-architecture.md`](./target-tech-architecture.md) (packaging seam — пакет тем того же промпта), затем этот промпт.
 
+**Advisory (high invent-risk):** если seam = crypto / auth-challenge / one-shot token / fail-closed URL / dual-channel Sign, или P3 invent = security/contract fail — **STOP** materialize; сначала [`../../guides/high-invent-risk-story-intake.md`](../../guides/high-invent-risk-story-intake.md) (proposal-on-disk + coverage matrix + OP approve). Иначе этот промпт как обычно (plan-in-chat → «запиши»).
+
 **Подстановка (только это):**
 
 | Поле | Значение |
@@ -41,6 +43,9 @@ Do NOT ask operator for backlog package path — resolve it (below).
 Code claims: only after Read/Grep with path:line; else Unknown.
 Wait for explicit «запиши» before any disk write.
 Wait for explicit go-ahead before suggesting PA.3 / P1.3 copy-paste.
+IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 invent=security fail):
+  STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+  (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
 Etalon: 1–2 соседних STORY-*.md в backlog-stories/ этого проекта (+ INDEX если есть).
 Gateway/identity/spa naming — по конвенции проекта (STORY-GW-* / STORY-IDS-* / STORY-SPA-*).

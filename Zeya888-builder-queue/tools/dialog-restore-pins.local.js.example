@@ -1,0 +1,6 @@
+// Copy to dialog-restore-pins.local.js (gitignored) or use console «Save pins».
+window.ZEYA888_DIALOG_PINS = {
+  v: 1,
+  updatedAt: null,
+  ids: []
+};

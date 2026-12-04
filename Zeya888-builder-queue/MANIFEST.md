@@ -93,6 +93,7 @@ flowchart TB
 | [`guides/fixed-builder-plan-execution.md`](./guides/fixed-builder-plan-execution.md) | Fixed `*_builder.plan.md`: @attach, не Build; отвязка от чужого чата Cursor |
 | [`guides/lightweight-followup.md`](./guides/lightweight-followup.md) | Low-complexity follow-up after Done stories: triage + dual plans + VAL↔BLD |
 | [`guides/markstack.md`](./guides/markstack.md) | Markstack: L1→L1.5→L2 story intake from live residual / screens (pre-Apply) |
+| [`guides/high-invent-risk-story-intake.md`](./guides/high-invent-risk-story-intake.md) | High invent-risk: proposal-on-disk + OP approve + coverage matrix (pre-materialize) |
 | [`templates/story-acceptance-gate-template.md`](./templates/story-acceptance-gate-template.md) | Шаблон story gate с Date discipline |
 | [`curriculum/06-architect-studio-and-p1-intakes.md`](./curriculum/06-architect-studio-and-p1-intakes.md) | Studio = PA chat; gap; три P1 intakes |
 | [`curriculum/learning-path.md`](./curriculum/learning-path.md) | Routes A/B + modules 0–6 (Human + Operative) |
@@ -114,6 +115,8 @@ flowchart TB
 | [`contracts/amanita-contracts-operator-contract.md`](./contracts/amanita-contracts-operator-contract.md) | Operator contract для `builder_project: amanita-contracts` (nested peer `amanita/contracts/`; not clients.yaml) |
 | [`contracts/amanita-scripts-operator-contract.md`](./contracts/amanita-scripts-operator-contract.md) | Operator contract для `builder_project: amanita-scripts` (nested peer `amanita/scripts/`; not clients.yaml) |
 | [`contracts/amanita-arweave-operator-contract.md`](./contracts/amanita-arweave-operator-contract.md) | Operator contract для `builder_project: amanita-arweave` (nested peer `amanita/arweave-uploader/`; not clients.yaml) |
+| [`contracts/connector-operator-contract.md`](./contracts/connector-operator-contract.md) | Operator contract для `builder_project: connector` (focus `doge-connector/`; Vite+TS MetaMask/Arweave) |
+| [`contracts/amanita-system-operator-contract.md`](./contracts/amanita-system-operator-contract.md) | Operator contract для `builder_project: amanita-system` (WP/Woo LLM kit `clients/`; ≠ blockchain amanita-*; Alvasar OOS) |
 | [`guides/client-tenancy.md`](./guides/client-tenancy.md) | Nested client tenancy under `clients/<Client>/` + portable plans |
 | [`specs/clients.yaml`](./specs/clients.yaml) | Client → profiles registry (pilot: alvasar) |
 | [`prompts/architect/client-product-root-orientation.md`](./prompts/architect/client-product-root-orientation.md) | Read-only client root orientation (`$clientId`); not DOGE classic-four |

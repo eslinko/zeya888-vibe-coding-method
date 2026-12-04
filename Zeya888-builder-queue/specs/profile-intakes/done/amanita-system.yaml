@@ -1,0 +1,17 @@
+# Profile intake — Amanita system (WordPress/WooCommerce LLM kit under clients/)
+# Required: profile_key + focus_folder. Derived paths: guides/add-builder-profile.md §0.
+
+profile_key: amanita-system
+focus_folder: clients
+
+# tasks_dir override: kit has no clients/docs/; queue lives next to manuals/
+# (written explicitly in profiles.yaml as clients/tasks)
+
+stack_label: "WordPress/WooCommerce LLM kit (MCP + SSH/WP-CLI); manuals/prompts/skills/specs/templates"
+execution_skill_primary: wordpress-pro
+execution_skill_fallback: python-pro
+execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md
+test_command: "cd clients && python3 -I -B templates/tools/system-check.py"
+default_input_kind: backlog_story
+plan_title_case: Amanita-system
+has_ux_pipeline: false

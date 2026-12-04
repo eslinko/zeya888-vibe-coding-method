@@ -489,3 +489,48 @@ projects:
     stack_label: Node Arweave uploader
     execution_skill_primary: javascript-pro
     execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md
+
+  connector:
+    enabled: true
+    focus_folder: doge-connector
+    tasks_dir: doge-connector/docs/tasks
+    active_packages_dir: connector-active-packages
+    current_pointer: connector-active-package.current.yaml
+    build_windows_subdir: run-reports/connector-build-windows
+    build_window_prefix: connector-cursor-build-window
+    next_readme_dotfile: .connector-next-readme
+    pkg_path_prefix: doge-connector/docs/tasks/
+    plan_file: .cursor/plans/Connector_builder.plan.md
+    pipeline_doc: doge-connector/docs/tasks/connector-story-execution-pipeline.md
+    default_input_kind: epic_story_tree
+    input_package_yaml_key: connector_input_package
+    artifact_kind: connector_cursor_build_window
+    build_window_title: Connector Cursor build window
+    test_command: 'cd doge-connector && npm test'
+    stack_label: Vite + TypeScript + Vitest + Playwright + viem (MetaMask / Arweave static)
+    execution_skill_primary: typescript-pro
+    execution_skill_fallback: javascript-pro
+    execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/typescript-pro/SKILL.md
+
+  # Amanita system = WordPress/WooCommerce LLM kit under clients/ (≠ blockchain amanita-*; Alvasar OOS)
+  amanita-system:
+    enabled: true
+    focus_folder: clients
+    tasks_dir: clients/tasks
+    active_packages_dir: amanita-system-active-packages
+    current_pointer: amanita-system-active-package.current.yaml
+    build_windows_subdir: run-reports/amanita-system-build-windows
+    build_window_prefix: amanita-system-cursor-build-window
+    next_readme_dotfile: .amanita-system-next-readme
+    pkg_path_prefix: clients/tasks/
+    plan_file: .cursor/plans/Amanita-system_builder.plan.md
+    pipeline_doc: clients/tasks/amanita-system-story-execution-pipeline.md
+    default_input_kind: backlog_story
+    input_package_yaml_key: amanita_system_input_package
+    artifact_kind: amanita_system_cursor_build_window
+    build_window_title: Amanita system Cursor build window
+    test_command: 'cd clients && python3 -I -B templates/tools/system-check.py'
+    stack_label: WordPress/WooCommerce LLM kit (MCP + SSH/WP-CLI); manuals/prompts/skills/specs/templates
+    execution_skill_primary: wordpress-pro
+    execution_skill_fallback: python-pro
+    execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md

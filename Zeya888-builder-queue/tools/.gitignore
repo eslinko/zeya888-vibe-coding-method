@@ -1,0 +1,2 @@
+# Operator-local pin state (survives Grok Build browser wipe when saved next to HTML)
+dialog-restore-pins.local.js

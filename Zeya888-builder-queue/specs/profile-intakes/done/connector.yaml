@@ -1,0 +1,19 @@
+# Profile intake — connector (pending materialize)
+# Alias ≠ folder: profile_key connector → focus_folder doge-connector
+# Relocated 2026-11-26 from wallet POC/connector (nested .git preserved)
+# Stack: Vite + TypeScript + Vitest + Playwright + viem (MetaMask / Arweave static)
+
+profile_key: connector
+focus_folder: doge-connector
+plan_title_case: Connector
+
+stack_label: "Vite + TypeScript + Vitest + Playwright + viem (MetaMask / Arweave static)"
+execution_skill_primary: typescript-pro
+execution_skill_fallback: javascript-pro
+execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/typescript-pro/SKILL.md
+test_command: "cd doge-connector && npm test"
+default_input_kind: epic_story_tree
+has_ux_pipeline: false
+
+status: materialized
+materialized_at: "2026-11-26T10:18:32Z"

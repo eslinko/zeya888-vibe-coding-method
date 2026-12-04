@@ -52,8 +52,8 @@ def first_h1(text: str) -> str:
 
 
 def extract_copy_paste(text: str) -> str | None:
-    """First fenced block after ## Copy-paste (any language tag)."""
-    m = re.search(r"(?im)^##\s+Copy-paste\s*$", text)
+    """First fenced block after ## Copy-paste (optional A/B suffix; any language tag)."""
+    m = re.search(r"(?im)^##\s+Copy-paste(?:\s|$).*", text)
     if not m:
         return None
     rest = text[m.end() :]

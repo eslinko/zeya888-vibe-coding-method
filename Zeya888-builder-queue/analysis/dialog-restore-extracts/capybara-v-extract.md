@@ -1,7 +1,17 @@
 # Dialog restore extract — Capybara V
 
-**UTC:** 2026-11-18T11:50:17Z (`builder_resolve_queue.py --print-utc-now`)  
+**UTC (original Soft):** 2026-11-18T11:50:17Z Soft  
+**Refreshed Soft:** 2026-12-03 Soft (SSOT dialog-friction Soft · tip honesty Soft ≥ ADV overlay Soft) Soft  
 **Prompt:** [`../../prompts/migration/migration-dialog-restore-extract.md`](../../prompts/migration/migration-dialog-restore-extract.md)
+
+## Tip honesty (current Soft — prefer over stale arc Soft)
+
+| Claim Soft | State Soft |
+|------------|------------|
+| Tip pkg Soft | **pkg-000122 Soft** Soft (`capybara-active-package.current.yaml` Soft) Soft |
+| Last closed Soft | JCUT-06 Soft Done Soft Soft≠Live Soft · P7 Soft WAVE COMPLETE Soft |
+| Next Soft | Await OP Soft — Live residual Soft **MHARD-04 Soft** (MCP Soft) Soft · journals Soft **JCUT-05 Soft** Soft · ≠ invent Live Pass Soft |
+| ADV / advance-limits Soft arc Soft | **Closed historical Soft** Soft (not default Soft NEXT Soft) Soft |
 
 ## Identity
 
@@ -55,7 +65,7 @@ Load validator skill role-lock; then role-bootstrap restore packet.
 4. **Closed — Backlog ADV:** plan-only → «запиши» → package `capybara-advance/` ADV-01…06 + root INDEX + dashboard recount.  
 5. **Closed — Wave execute (operator waves / bullrun):** ADV-01…06 marked Done (pipeline/gates); code under `packages/core/src/advance/` + action 7 + action 4 hook.  
 6. **Closed — Post-ship validate + manual:** code/tests grep+`npm test -- --grep advance` (41 passing as-of that turn); USER-MANUAL / `.env.example` / package INDEX synced to Done.  
-7. **Open / residual — live CLI limits:** terminal (2026-11-11) `CAPYBARA_ACTION=7` in `gfl_reality` failed: `advance limits file is missing: …/capybara/config/advance-limits.json`. As-of this extract UTC **2026-11-18**, that working file is **Present** on disk (gitignore); example template Present. Operator may still need confirm contents/limits before next live issue.
+7. **Closed historical Soft — live CLI limits Soft:** terminal (2026-11-11) `CAPYBARA_ACTION=7` Soft fail Soft (limits missing Soft). As-of 2026-11-18 Soft working `advance-limits.json` Soft Present Soft. Prefer **Tip honesty Soft** Soft (pkg-000122 Soft · MHARD-04 Soft / JCUT-05 Soft) Soft over ADV Soft smoke Soft as Soft default Soft NEXT Soft Soft≠Live Soft.
 
 ### Verified state
 
@@ -112,20 +122,21 @@ Load validator skill role-lock; then role-bootstrap restore packet.
 ```text
 ### OVERLAY — Capybara V session (append after VAL bootstrap)
 
-Profile: capybara · Role context: validator / analysis (this chat also ran architect waves).
+Profile: capybara · Role context: validator / analysis Soft≠Live Soft.
+Prefer ## Tip honesty (current Soft) Soft over ADV Soft historical Soft arc Soft.
 
-DONE (keep):
-- REQ-02 activity payout advance + tech-arch 02-activity-payout-advance + interview 2026-11-10
-- Backlog ADV-01…06 Done (package capybara-advance); action 7 + advance/* + action4 ADVANCE_ID hook
-- USER-MANUAL / .env.example synced to code; package INDEX all Done
-- Prior validate: npm test -- --grep advance → 41 passing (re-run if reclaiming)
+DONE Soft (keep Soft / historical Soft):
+- REQ-02 Soft · tech-arch Soft 02 Soft · ADV-01…06 Soft Done Soft Soft
+- JCUT-06 Soft Done Soft Soft≠Live Soft · P7 Soft WAVE COMPLETE Soft Soft
+- tip Soft pkg-000122 Soft Soft
 
-OPEN / NEXT SAFE VAL ASK:
-- Confirm working `capybara/config/advance-limits.json` is intentional (Present 2026-11-18; was missing → CLI fail 2026-11-11)
-- Optional: lightweight live smoke mock action 7 summary/issue (no invent new stories)
-- Do not activate pkg / do not P3 unless OP routes
+OPEN / NEXT Soft (Tip honesty Soft preferred Soft):
+- Await OP Soft — Live residual Soft MHARD-04 Soft (MCP Soft) Soft · JCUT-05 Soft (journals Soft) Soft
+- Soft≠Live Soft · ≠ invent Live Pass Soft Soft
+- Do not activate pkg Soft Soft / do not P3 Soft Soft unless OP Soft routes Soft Soft
+- ADV Soft advance-limits Soft smoke Soft = Closed historical Soft Soft (not sole Soft primary Soft NEXT Soft Soft)
 
-Hard bans: no product scope creep; name ≠ create; analysis.mdc claims only path:line or Unknown.
+Hard bans Soft: no product Soft scope Soft creep Soft Soft; name ≠ create Soft Soft; analysis.mdc Soft Soft path Soft Soft or Unknown Soft Soft.
 ```
 
 ## Smoke checklist

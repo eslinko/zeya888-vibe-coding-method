@@ -12,6 +12,8 @@
 
 **Advisory (не hard-STOP):** если REQ prefer SSR / `dist` start и Git-owned non-JS (schemas/assets via FS), а linked tech-architecture ещё нет — сначала [`target-tech-architecture.md`](./target-tech-architecture.md) (packaging seam — пакет тем того же промпта), затем этот промпт.
 
+**Advisory (high invent-risk):** crypto / auth-challenge / one-shot token / fail-closed URL / dual Sign / P3 invent = security fail → **STOP** materialize; [`../../guides/high-invent-risk-story-intake.md`](../../guides/high-invent-risk-story-intake.md) (proposal + coverage matrix + OP approve) first.
+
 **Эталон структуры пакета:** `spa-app/docs/tasks/backlog-stories/early-signal-dashboard/INDEX.md` (Admin queue + Product stories).  
 **Эталон структуры ADMIN-файла:** `public-home/ADMIN-PH-01…06` (Meta / Цель / Вход / Deliverable / Acceptance / Как выполнять).  
 **Не эталон контента ADMIN:** заполненные `ADMIN-ESD-02/03/04` после мокапов M136–M140 — выход этого промпта = **до** intake (Expected projected + TODO).
@@ -65,6 +67,9 @@ Do NOT: edit files until «запиши»; create pkg / epic / task README / UX-
       ask operator for backlog package path; reuse existing packages
       (public-home, early-signal-dashboard, etc.).
 Code claims: only after Read/Grep with path:line; else Unknown.
+IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 invent=security fail):
+  STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+  (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
 Etalon INDEX structure: spa-app/docs/tasks/backlog-stories/early-signal-dashboard/INDEX.md
   (Admin queue + Product stories). Content of ADMIN-ESD-02/03/04 after M136–M140

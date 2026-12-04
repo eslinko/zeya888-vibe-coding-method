@@ -45,6 +45,8 @@
 | `amanita-contracts` | `amanita/contracts/docs/tasks` | `amanita-contracts-active-package.current.yaml` | `amanita-contracts-active-packages/` |
 | `amanita-scripts` | `amanita/scripts/docs/tasks` | `amanita-scripts-active-package.current.yaml` | `amanita-scripts-active-packages/` |
 | `amanita-arweave` | `amanita/arweave-uploader/docs/tasks` | `amanita-arweave-active-package.current.yaml` | `amanita-arweave-active-packages/` |
+| `connector` | `doge-connector/docs/tasks` | `connector-active-package.current.yaml` | `connector-active-packages/` |
+| `amanita-system` | `clients/tasks` | `amanita-system-active-package.current.yaml` | `amanita-system-active-packages/` |
 
 `package_file` в указателе — путь **относительно** `{tasks_dir}/`.
 
@@ -178,6 +180,8 @@ python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --pr
 | amanita-contracts | `amanita_contracts_input_package` |
 | amanita-scripts | `amanita_scripts_input_package` |
 | amanita-arweave | `amanita_arweave_input_package` |
+| connector | `connector_input_package` |
+| amanita-system | `amanita_system_input_package` |
 
 Колонка **Input package** в `bullrun-launch-index.md`.
 

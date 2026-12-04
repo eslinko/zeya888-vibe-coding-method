@@ -13,6 +13,8 @@
 
 **Дефолт записи:** plan + полные drafts в чате; диск — только «запиши».
 
+**Advisory (high invent-risk):** crypto / auth-challenge / one-shot token / fail-closed URL / dual Sign / P3 invent = security fail → **STOP** materialize; сначала [`../../guides/high-invent-risk-story-intake.md`](../../guides/high-invent-risk-story-intake.md) (proposal + coverage matrix + OP approve).
+
 ---
 
 ## Два промпта в этом файле
@@ -67,6 +69,9 @@ Do NOT: edit files until «запиши»; create STORY-*.md / pkg / epic / task
       generate PNG mockups; propose «Выполни ADMIN-01» / Builder until operator go-ahead;
       ask operator for backlog package path; reuse existing packages (public-home, etc.).
 Code claims: only after Read/Grep with path:line; else Unknown.
+IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 invent=security fail):
+  STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+  (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
 Etalon structure: spa-app/docs/tasks/backlog-stories/public-home/ADMIN-PH-01…06
 (+ PRODUCT-BRIEF.md, INDEX.md). Match Meta/Depends/Blocks/Skill/Deliverable/Acceptance/Как выполнять.
@@ -163,6 +168,9 @@ Do NOT: edit files until «запиши»; create STORY-*.md / pkg / epic / task
       create ADMIN-01 or ADMIN-02 files; propose «Выполни ADMIN-01/02» / Builder until operator go-ahead;
       ask operator for backlog package path; reuse existing packages (public-home, etc.).
 Code claims: only after Read/Grep with path:line; else Unknown.
+IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 invent=security fail):
+  STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+  (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
 Etalon structure: spa-app/docs/tasks/backlog-stories/public-home/ADMIN-PH-03…06
 (+ PRODUCT-BRIEF.md, INDEX.md). Match Meta/Depends/Blocks/Skill/Deliverable/Acceptance/Как выполнять

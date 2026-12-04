@@ -497,8 +497,8 @@
       </div>
       <div class="header__pills">
         <span class="pill">Theme: Dark + DOGE</span>
-        <span class="pill">v1.2.28</span>
-        <span class="pill">2026-08-14</span>
+        <span class="pill">v1.2.30</span>
+        <span class="pill">2026-11-26</span>
       </div>
     </header>
 
@@ -510,7 +510,7 @@
   </div>
 
   <script>
-    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'zeya888', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave']; // amanita-* = nested peer under amanita/, not clients.yaml
+    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'zeya888', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave', 'connector', 'amanita-system']; // amanita-bot..arweave = blockchain under amanita/; amanita-system = WP kit under clients/ (Alvasar OOS); connector = doge-connector
 
     const PROJECT_PROFILES = {
       gateway: {
@@ -752,6 +752,28 @@
         execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md',
         hasUxPipeline: false,
         backlog_index: 'amanita/arweave-uploader/docs/tasks/backlog-stories/INDEX.md',
+      },
+      connector: {
+        project: 'connector',
+        tasks_dir: 'doge-connector/docs/tasks',
+        current_pointer: 'connector-active-package.current.yaml',
+        plan_file: '.cursor/plans/Connector_builder.plan.md',
+        pipeline_doc: 'doge-connector/docs/tasks/connector-story-execution-pipeline.md',
+        execution_skill_primary: 'typescript-pro',
+        execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/typescript-pro/SKILL.md',
+        hasUxPipeline: false,
+        backlog_index: 'doge-connector/docs/tasks/backlog-stories/INDEX.md',
+      },
+      'amanita-system': {
+        project: 'amanita-system',
+        tasks_dir: 'clients/tasks',
+        current_pointer: 'amanita-system-active-package.current.yaml',
+        plan_file: '.cursor/plans/Amanita-system_builder.plan.md',
+        pipeline_doc: 'clients/tasks/amanita-system-story-execution-pipeline.md',
+        execution_skill_primary: 'wordpress-pro',
+        execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md',
+        hasUxPipeline: false,
+        backlog_index: 'clients/tasks/backlog-stories/INDEX.md',
       },
     };
 

@@ -8,6 +8,21 @@
 
 ---
 
+## Стори-wave · 3 слоя · без отдельных REQ
+
+**Когда:** функционал уже обсудили в чате; нужны STORY + nested tech + Nested T/Code Facts в одних файлах, без child REQ.  
+**Параметры:** `$packages` — пакет(ы) backlog; `$keys` — ключи стори (CSV/список).
+
+```text
+Стори-wave · 3 слоя · без отдельных REQ:
+(1) требования только в STORY (Scope/AC/Verified/Out of scope)
+(2) общее Nested tech — arch sibling/extend (не второй REQ)
+(3) Nested T + Code Facts внутри тех же STORY
+packages: $packages · keys: $keys · Soft≠Live · name≠create epic trees · tip no flip
+```
+
+---
+
 ## Список стори — буллеты по проектам
 
 **Когда:** нужно быстро увидеть, что уже создано, сгруппировав по проектам.  

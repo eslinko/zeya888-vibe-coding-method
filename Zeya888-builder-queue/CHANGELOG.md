@@ -1,5 +1,60 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.89 — 2026-12-04
+
+- Fix: dialog-restore pins survive page reload — browser triple-store (`localStorage` + `sessionStorage` + `window.name`); empty `.local.js` stub ignored in merge; toolbar status `pins: ok` / `pins: Save pins`
+- Docs: [`dialog-restore-console.md`](./tools/dialog-restore-console.md) § Pins
+
+## 1.4.88 — 2026-12-04
+
+- Tools: [`dialog-restore-console.html`](./tools/dialog-restore-console.html) — pin (☆/★) on init/work cards; Pinned section; dual-store `localStorage` + [`dialog-restore-pins.local.js`](./tools/dialog-restore-pins.local.js) (gitignored); toolbar **Save pins** / **Copy pins JSON**
+- Docs: [`dialog-restore-console.md`](./tools/dialog-restore-console.md) § Pins; example [`dialog-restore-pins.local.js.example`](./tools/dialog-restore-pins.local.js.example)
+
+## 1.4.87 — 2026-12-03
+
+- Tools: [`dialog-restore-console.html`](./tools/dialog-restore-console.html) — O/V bootstrap cards **Amanita system O** / **Amanita system V** (`amanita-system-o` / `amanita-system-v`)
+
+## 1.4.86 — 2026-12-03
+
+- Profile: `amanita-system` — focus `clients/` (WordPress/WooCommerce LLM kit; MCP + SSH/WP-CLI)
+- `tasks_dir` override `clients/tasks` (no `clients/docs/`); skill `wordpress-pro` / `python-pro`; test `system-check.py`
+- Contract + plan: [`contracts/amanita-system-operator-contract.md`](./contracts/amanita-system-operator-contract.md) · `.cursor/plans/Amanita-system_builder.plan.md`
+- Tasks SSOT: `clients/tasks/` pkg-000000 bootstrap (ok 1 paths); `.gitignore` `!/tasks/`; `SYSTEM+=tasks` in system-check
+- Boundaries: ≠ blockchain `amanita-*`; Alvasar OOS
+- Sync: profiles.yaml, input-package-spec, workflow / session-starter / queue-manual / MANIFEST, workflow-console v1.2.30, builder-session + habits; intake → `profile-intakes/done/amanita-system.yaml`
+
+## 1.4.85 — 2026-11-27
+
+- Frequent: [`prompts/architect/prompts-manual.md`](./prompts/architect/prompts-manual.md) — **Стори-wave · 3 слоя · без отдельных REQ** (top priority; `$packages` / `$keys`)
+- Sync: regenerate [`dialog-restore-work-catalog.js`](./tools/dialog-restore-work-catalog.js) (frequent=12)
+
+## 1.4.84 — 2026-11-26
+
+- Profile: `connector` — focus `doge-connector/` (relocated from `wallet POC/connector`, nested `.git` preserved)
+- Stack: Vite + TypeScript + Vitest + Playwright + viem; skills `typescript-pro` / `javascript-pro`
+- Contract + plan: [`contracts/connector-operator-contract.md`](./contracts/connector-operator-contract.md) · `.cursor/plans/Connector_builder.plan.md`
+- Tasks SSOT: `doge-connector/docs/tasks/` pkg-000000 bootstrap (ok 1 paths)
+- Sync: profiles.yaml, input-package-spec, workflow / session-starter / queue-manual / MANIFEST, workflow-console v1.2.29, dialog-restore O/V, builder-session + habits; intake → `profile-intakes/done/connector.yaml`
+
+## 1.4.83 — 2026-11-25
+
+- Tools: [`dialog-restore-console.html`](./tools/dialog-restore-console.html) — Markstack spotlight link **UX ZIP** → [`prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md`](./prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md) (ZIP residual for Markstack intake)
+- Sync: [`dialog-restore-console.md`](./tools/dialog-restore-console.md)
+
+## 1.4.82 — 2026-11-24
+
+- Tools: [`dialog-restore-console.html`](./tools/dialog-restore-console.html) — Work spotlight **High invent-risk** (guide attach + jumps) beside Markstack
+- Prompts: IF high invent-risk STOP lines inside Copy-paste of `req-to-backlog-stories` / `req-to-ui-admin-layers` (A+B) / `req-to-frontend-mixed-package`
+- Tools: `build-dialog-restore-work-catalog.py` — match `## Copy-paste A|B…` headings (fixes ui-admin paste extract)
+- Sync: regenerate [`dialog-restore-work-catalog.js`](./tools/dialog-restore-work-catalog.js); [`dialog-restore-console.md`](./tools/dialog-restore-console.md)
+
+## 1.4.81 — 2026-11-24
+
+- Guide: [`guides/high-invent-risk-story-intake.md`](./guides/high-invent-risk-story-intake.md) — OP scope **only** proposal-on-disk + coverage matrix (practices 2+3); not a full wallet ritual import
+- Advisory on [`req-to-backlog-stories`](./prompts/architect/req-to-backlog-stories.md) / [`req-to-ui-admin-layers`](./prompts/architect/req-to-ui-admin-layers.md) / [`req-to-frontend-mixed-package`](./prompts/architect/req-to-frontend-mixed-package.md): IF high invent-risk → STOP materialize, run guide first
+- Analysis plan lock: [`analysis/plan-modernize-zeya888-quality-depth-2026-11-23.md`](./analysis/plan-modernize-zeya888-quality-depth-2026-11-23.md) — extract 1,4–10 / M3–M6 cancelled for this wave
+- Sync: MANIFEST
+
 ## 1.4.80 — 2026-11-21
 
 - Tools: [`dialog-restore-console.html`](./tools/dialog-restore-console.html) — section jump anchors on `h2` (`sec-*`); scroll offset = sticky `header` height (заголовок не под тулбаром)

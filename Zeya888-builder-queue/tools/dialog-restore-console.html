@@ -65,12 +65,34 @@ summary:hover { background: var(--panel2); }
   font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;
   color: #111; background: var(--gold); padding: 2px 8px; border-radius: 999px;
 }
-.copy {
+.copy, .pin, .tool-btn {
   border: 1px solid var(--border); background: #121820; color: var(--text);
-  width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 1rem;
+  height: 34px; border-radius: 8px; cursor: pointer; font-size: 1rem;
 }
-.copy:hover { border-color: var(--gold); color: var(--gold); }
+.copy, .pin { width: 34px; }
+.tool-btn {
+  padding: 0 12px; font-size: .82rem; color: var(--muted); white-space: nowrap;
+}
+.copy:hover, .pin:hover, .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
 .copy.ok { background: #14301f; border-color: var(--ok); color: var(--ok); }
+.pin.on { color: var(--gold); border-color: var(--gold); }
+#pins-store-status {
+  font-size: .75rem; color: var(--muted); padding: 0 8px; white-space: nowrap;
+  border: 1px solid var(--border); border-radius: 8px; height: 34px;
+  display: inline-flex; align-items: center;
+}
+#pins-store-status.ok { color: var(--ok); border-color: rgba(34,197,94,.45); }
+#pins-store-status.warn { color: var(--gold); border-color: rgba(236,161,37,.45); }
+.pinned-wrap {
+  margin: 0 0 14px; padding: 10px 12px 12px;
+  border: 1px solid rgba(236,161,37,.45); border-radius: 12px;
+  background: linear-gradient(180deg, rgba(236,161,37,.08) 0%, transparent 70%);
+}
+.pinned-wrap[hidden] { display: none !important; }
+.pinned-wrap .section-bar { margin-top: 0; }
+.pinned-empty {
+  margin: 0; color: var(--muted); font-size: .85rem;
+}
 .body { border-top: 1px solid var(--border); padding: 0; }
 pre {
   margin: 0; padding: 14px; overflow: auto; max-height: 55vh;
@@ -195,19 +217,24 @@ body.surface-work #init-mode-toggle { display: none; }
       <label><input type="radio" name="mode" value="fresh" /> Запустить новый</label>
     </div>
     <input type="search" id="q" placeholder="Фильтр по имени…" />
+    <button type="button" class="tool-btn" id="btn-save-pins" title="Скачать dialog-restore-pins.local.js — сохрани в tools/ рядом с HTML">Save pins</button>
+    <button type="button" class="tool-btn" id="btn-copy-pins" title="Скопировать JSON пинов">Copy pins JSON</button>
+    <span id="pins-store-status" title="Состояние browser-хранилища пинов">pins: …</span>
   </div>
 </header>
 <div class="how surface-only-init">
   <strong>Как (init):</strong> New Agent chat → имя как на карточке → Copy (⎘) → вставить.
-  Клик по <strong>имени</strong> копирует title для rename; ⎘ — промпт.
+  Клик по <strong>имени</strong> копирует title для rename; ⎘ — промпт; ☆ — pin (Pinned сверху).
   <strong>Восстановить</strong> = init + <code>@extract</code> (если есть). <strong>Запустить новый</strong> = только bootstrap.
+  Пины: browser + <code>Save pins</code> → <code>dialog-restore-pins.local.js</code> в <code>tools/</code> (переживает wipe Grok Build).
 </div>
 <div class="how surface-only-work">
-  <strong>Как (work):</strong> сверху spotlight <strong>Markstack</strong>, затем частые snip’ы и папки <code>prompts/</code>.
-  В карточке — пояснение параметров + scrollable промпт; ⎘ копирует fence.
+  <strong>Как (work):</strong> сверху spotlight <strong>Markstack</strong> и <strong>High invent-risk</strong>, затем <strong>Pinned</strong>, частые snip’ы и папки <code>prompts/</code>.
+  В карточке — пояснение параметров + scrollable промпт; ⎘ копирует fence; ☆ — pin.
   Каталог: <code>dialog-restore-work-catalog.js</code> (rebuild: <code>build-dialog-restore-work-catalog.py</code>).
+  Пины: <code>Save pins</code> → сохрани файл рядом с HTML, чтобы не потерять после reset браузера.
 </div>
-<section id="method-spotlight" class="surface-only-work" aria-label="Markstack method">
+<section id="method-spotlight" class="surface-only-work" aria-label="Method spotlights">
   <div class="spotlight details-card" data-title="Markstack">
     <div class="spotlight-head">
       <h2 class="spotlight-title" id="sec-markstack">Markstack</h2>
@@ -220,10 +247,11 @@ body.surface-work #init-mode-toggle { display: none; }
       <button type="button" class="copy" title="Copy Markstack attach" aria-label="Copy" data-copy="markstack-spotlight">⎘</button>
     </div>
     <div class="spotlight-body">
-      <p>Скрины с номерами + комментарии по <code>#</code> → Interview → Sufficiency (UX/REQ/code) → готовые <code>STORY-*</code> до Apply. Это intake качества постановки, не фазы P0–P8.</p>
+      <p>Скрины с номерами + комментарии по <code>#</code> → Interview → Sufficiency (UX/REQ/code) → готовые <code>STORY-*</code> до Apply. Это intake качества постановки, не фазы P0–P8. UX-диалог промптом <strong>UX ZIP</strong> готовит ZIP (картинки + md) → residual для Markstack.</p>
       <ul class="spotlight-links">
         <li><span class="lbl">Guide</span><a class="ms-doc-link" href="../guides/markstack.md" data-ws-path="docs/methodology/Zeya888-builder-queue/guides/markstack.md" title="Клик — копировать @path (+ открыть в новой вкладке)">guides/markstack.md</a></li>
         <li><span class="lbl">Prompt</span><a class="ms-doc-link" href="../prompts/architect/markstack-intake.md" data-ws-path="docs/methodology/Zeya888-builder-queue/prompts/architect/markstack-intake.md" title="Клик — копировать @path (+ открыть в новой вкладке)">prompts/architect/markstack-intake.md</a></li>
+        <li><span class="lbl">UX ZIP</span><a class="ms-doc-link" href="../prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md" data-ws-path="docs/methodology/Zeya888-builder-queue/prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md" title="Клик — копировать @path (+ открыть в новой вкладке)">prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md</a></li>
       </ul>
       <pre class="paste paste-sr" id="pre-markstack-spotlight">@.cursor/rules/analysis.mdc
 @docs/methodology/Zeya888-builder-queue/guides/markstack.md
@@ -234,8 +262,37 @@ Run Markstack intake (docs-only until «запиши»).
 </pre>
     </div>
   </div>
+  <div class="spotlight details-card" data-title="High invent-risk" style="margin-top:12px">
+    <div class="spotlight-head">
+      <h2 class="spotlight-title" id="sec-high-invent-risk">High invent-risk</h2>
+      <span class="badge">Method</span>
+      <span class="spotlight-tag">proposal + matrix до «запиши»</span>
+      <div class="section-jumps" role="group" aria-label="Секции">
+        <button type="button" class="sec-jump" data-dir="-1" aria-label="Предыдущая секция">▴</button>
+        <button type="button" class="sec-jump" data-dir="1" aria-label="Следующая секция">▾</button>
+      </div>
+      <button type="button" class="copy" title="Copy high invent-risk attach" aria-label="Copy" data-copy="high-invent-risk-spotlight">⎘</button>
+    </div>
+    <div class="spotlight-body">
+      <p>Crypto / auth / one-shot URL / dual Sign: proposal на диске + coverage matrix + OP approve <strong>до</strong> materialize STORY. Не заменяет Markstack и fast-path REQ→package.</p>
+      <ul class="spotlight-links">
+        <li><span class="lbl">Guide</span><a class="ms-doc-link" href="../guides/high-invent-risk-story-intake.md" data-ws-path="docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md" title="Клик — копировать @path (+ открыть в новой вкладке)">guides/high-invent-risk-story-intake.md</a></li>
+      </ul>
+      <pre class="paste paste-sr" id="pre-high-invent-risk-spotlight">@.cursor/rules/analysis.mdc
+@docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+
+Run high invent-risk intake before materialize (proposal-on-disk + coverage matrix + OP approve).
+</pre>
+    </div>
+  </div>
 </section>
 <main id="init-main" class="surface-only-init">
+<div id="init-pinned-wrap" class="pinned-wrap" hidden>
+  <div class="section-bar">
+    <h2 class="section-h" id="sec-init-pinned">Pinned</h2>
+  </div>
+  <div id="init-pinned"></div>
+</div>
 
 <details class="card" data-title="Post-init сверка" data-role="Shared" id="shared-verify">
   <summary>
@@ -1777,6 +1834,122 @@ Load validator skill role-lock; then role-bootstrap restore packet.
 </pre>
   </div>
 </details>
+<details class="card" data-title="Connector O" data-role="O" id="connector-o">
+  <summary>
+    <span class="name">Connector O</span>
+    <span class="badge">O</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="connector-o">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-connector-o">@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: connector
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-connector-o-bootstrap" hidden>@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: connector
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
+<details class="card" data-title="Connector V" data-role="V" id="connector-v">
+  <summary>
+    <span class="name">Connector V</span>
+    <span class="badge">V</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="connector-v">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-connector-v">@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: connector
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-connector-v-bootstrap" hidden>@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: connector
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
+<details class="card" data-title="Amanita system O" data-role="O" id="amanita-system-o">
+  <summary>
+    <span class="name">Amanita system O</span>
+    <span class="badge">O</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="amanita-system-o">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-amanita-system-o">@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: amanita-system
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-amanita-system-o-bootstrap" hidden>@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: amanita-system
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
+<details class="card" data-title="Amanita system V" data-role="V" id="amanita-system-v">
+  <summary>
+    <span class="name">Amanita system V</span>
+    <span class="badge">V</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="amanita-system-v">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-amanita-system-v">@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: amanita-system
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-amanita-system-v-bootstrap" hidden>@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: amanita-system
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
 <details class="card" data-title="Threads O" data-role="O" id="threads-o">
   <summary>
     <span class="name">Threads O</span>
@@ -1881,6 +2054,10 @@ Load validator skill role-lock; then role-bootstrap restore packet.
 </main>
 <main id="work-main" class="surface-only-work"></main>
 <div id="toast">Скопировано</div>
+<script>
+window.ZEYA888_DIALOG_PINS = window.ZEYA888_DIALOG_PINS || { v: 1, updatedAt: null, ids: [] };
+</script>
+<script src="dialog-restore-pins.local.js"></script>
 <script src="dialog-restore-work-catalog.js"></script>
 <script>
 const toast = document.getElementById('toast');
@@ -1888,6 +2065,249 @@ function flash(msg) {
   toast.textContent = msg || 'Скопировано';
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 1200);
+}
+const PINS_LS_KEY = 'zeya888.dialogRestore.pins.v1';
+const PINS_NAME_PREFIX = 'ZEYA888_PINS:';
+let pinsState = { v: 1, updatedAt: null, ids: [] };
+let pinsBrowserOk = false;
+const INIT_HOME_ORDER = [];
+function emptyPins() {
+  return { v: 1, updatedAt: null, ids: [] };
+}
+function normalizePins(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const ids = Array.isArray(raw.ids) ? raw.ids.map(String).filter(Boolean) : null;
+  if (!ids) return null;
+  const seen = new Set();
+  const uniq = [];
+  ids.forEach(id => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    uniq.push(id);
+  });
+  return { v: 1, updatedAt: raw.updatedAt || null, ids: uniq };
+}
+function pinsMeaningful(p) {
+  if (!p) return false;
+  if (Array.isArray(p.ids) && p.ids.length > 0) return true;
+  return !!(p.updatedAt && !Number.isNaN(Date.parse(p.updatedAt)));
+}
+function pinsStamp(p) {
+  return Date.parse((p && p.updatedAt) || '') || 0;
+}
+function readStorageRaw(store) {
+  try {
+    return store.getItem(PINS_LS_KEY);
+  } catch (_) {
+    return null;
+  }
+}
+function writeStorageRaw(store, raw) {
+  try {
+    store.setItem(PINS_LS_KEY, raw);
+    return store.getItem(PINS_LS_KEY) === raw;
+  } catch (_) {
+    return false;
+  }
+}
+function readPinsName() {
+  try {
+    const n = String(window.name || '');
+    if (!n.startsWith(PINS_NAME_PREFIX)) return null;
+    return normalizePins(JSON.parse(n.slice(PINS_NAME_PREFIX.length)));
+  } catch (_) {
+    return null;
+  }
+}
+function writePinsName(state) {
+  try {
+    const raw = PINS_NAME_PREFIX + JSON.stringify(state);
+    window.name = raw;
+    return String(window.name || '') === raw;
+  } catch (_) {
+    return false;
+  }
+}
+function readPinsBrowser() {
+  const candidates = [];
+  try {
+    const lsRaw = readStorageRaw(localStorage);
+    if (lsRaw) candidates.push(normalizePins(JSON.parse(lsRaw)));
+  } catch (_) { /* ignore */ }
+  try {
+    const ssRaw = readStorageRaw(sessionStorage);
+    if (ssRaw) candidates.push(normalizePins(JSON.parse(ssRaw)));
+  } catch (_) { /* ignore */ }
+  candidates.push(readPinsName());
+  let best = null;
+  candidates.forEach(p => {
+    if (!pinsMeaningful(p)) return;
+    if (!best || pinsStamp(p) >= pinsStamp(best)) best = p;
+  });
+  return best;
+}
+function readPinsDisk() {
+  const p = normalizePins(window.ZEYA888_DIALOG_PINS);
+  return pinsMeaningful(p) ? p : null;
+}
+function mergePinsBoot() {
+  const browser = readPinsBrowser();
+  const disk = readPinsDisk();
+  if (!browser && !disk) return emptyPins();
+  if (!browser) return disk;
+  if (!disk) return browser;
+  return pinsStamp(browser) >= pinsStamp(disk) ? browser : disk;
+}
+function writePinsBrowser(state) {
+  const raw = JSON.stringify(state);
+  let ok = false;
+  try { if (writeStorageRaw(localStorage, raw)) ok = true; } catch (_) { /* ignore */ }
+  try { if (writeStorageRaw(sessionStorage, raw)) ok = true; } catch (_) { /* ignore */ }
+  if (writePinsName(state)) ok = true;
+  pinsBrowserOk = ok;
+  return ok;
+}
+function updatePinsStoreStatus() {
+  const el = document.getElementById('pins-store-status');
+  if (!el) return;
+  if (pinsBrowserOk) {
+    el.textContent = 'pins: ok';
+    el.className = 'ok';
+    el.title = 'Browser store OK (localStorage / sessionStorage / window.name)';
+  } else {
+    el.textContent = 'pins: Save pins';
+    el.className = 'warn';
+    el.title = 'Browser storage blocked or unverified — use Save pins → tools/dialog-restore-pins.local.js';
+  }
+}
+function pinsToLocalJs(state) {
+  return 'window.ZEYA888_DIALOG_PINS = ' + JSON.stringify(state, null, 2) + ';\n';
+}
+function isPinned(id) {
+  return pinsState.ids.indexOf(id) >= 0;
+}
+function setPinsState(next, opts) {
+  pinsState = normalizePins(next) || emptyPins();
+  pinsState.updatedAt = new Date().toISOString();
+  const ok = writePinsBrowser(pinsState);
+  window.ZEYA888_DIALOG_PINS = {
+    v: 1,
+    updatedAt: pinsState.updatedAt,
+    ids: pinsState.ids.slice()
+  };
+  updatePinsStoreStatus();
+  applyPinsUi();
+  if (!(opts && opts.silent)) {
+    if (ok) flash('Pinned saved in browser (Save pins for Grok Build wipe)');
+    else flash('Browser storage blocked — Save pins → tools/');
+  }
+}
+function togglePin(id) {
+  if (!id) return;
+  const ids = pinsState.ids.slice();
+  const i = ids.indexOf(id);
+  if (i >= 0) ids.splice(i, 1);
+  else ids.push(id);
+  setPinsState({ v: 1, ids: ids });
+}
+function pinButtonHtml(id) {
+  const on = isPinned(id);
+  return (
+    '<button type="button" class="pin' + (on ? ' on' : '') + '" data-pin="' + esc(id) + '"' +
+    ' title="' + (on ? 'Unpin' : 'Pin') + '" aria-label="' + (on ? 'Unpin' : 'Pin') + '"' +
+    ' aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '★' : '☆') + '</button>'
+  );
+}
+function ensureInitPinButtons() {
+  document.querySelectorAll('#init-main > details.card, #init-pinned > details.card').forEach(card => {
+    const id = card.id;
+    if (!id) return;
+    const summary = card.querySelector('summary');
+    if (!summary) return;
+    let btn = summary.querySelector('button.pin');
+    if (!btn) {
+      summary.insertAdjacentHTML('beforeend', pinButtonHtml(id));
+      btn = summary.querySelector('button.pin');
+    }
+    if (!btn) return;
+    const on = isPinned(id);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = on ? 'Unpin' : 'Pin';
+    btn.setAttribute('aria-label', on ? 'Unpin' : 'Pin');
+    btn.textContent = on ? '★' : '☆';
+    btn.setAttribute('data-pin', id);
+  });
+}
+function applyInitPins() {
+  const wrap = document.getElementById('init-pinned-wrap');
+  const host = document.getElementById('init-pinned');
+  const main = document.getElementById('init-main');
+  if (!wrap || !host || !main) return;
+  const initPinned = pinsState.ids.filter(id => INIT_HOME_ORDER.indexOf(id) >= 0);
+  const pinnedSet = new Set(initPinned);
+  initPinned.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) host.appendChild(el);
+  });
+  INIT_HOME_ORDER.forEach(id => {
+    if (pinnedSet.has(id)) return;
+    const el = document.getElementById(id);
+    if (el) main.appendChild(el);
+  });
+  wrap.hidden = initPinned.length === 0;
+  ensureInitPinButtons();
+}
+function catalogItemById(id) {
+  const cat = window.ZEYA888_WORK_CATALOG;
+  if (!cat) return null;
+  const freq = cat.frequent || [];
+  for (let i = 0; i < freq.length; i++) {
+    if (freq[i] && freq[i].id === id) return { item: freq[i], badge: 'Frequent' };
+  }
+  const order = cat.categoryOrder || Object.keys(cat.categories || {});
+  for (let c = 0; c < order.length; c++) {
+    const key = order[c];
+    const list = (cat.categories && cat.categories[key]) || [];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return { item: list[i], badge: key };
+    }
+  }
+  return null;
+}
+function applyPinsUi() {
+  applyInitPins();
+  renderWorkCatalog();
+  document.querySelectorAll('details.card .name').forEach(el => {
+    el.title = 'Клик — копировать имя';
+  });
+  applyFilter();
+  updateSectionJumpDisabled();
+}
+function downloadPinsFile() {
+  const body = pinsToLocalJs({
+    v: 1,
+    updatedAt: pinsState.updatedAt || new Date().toISOString(),
+    ids: pinsState.ids.slice()
+  });
+  const blob = new Blob([body], { type: 'text/javascript;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'dialog-restore-pins.local.js';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  flash('Скачан dialog-restore-pins.local.js → сохрани в tools/');
+}
+function copyPinsJson() {
+  const payload = JSON.stringify({
+    v: 1,
+    updatedAt: pinsState.updatedAt,
+    ids: pinsState.ids.slice()
+  }, null, 2);
+  navigator.clipboard.writeText(payload).then(() => flash('Pins JSON скопирован'));
 }
 function currentSurface() {
   const r = document.querySelector('input[name="surface"]:checked');
@@ -1949,6 +2369,7 @@ function renderWorkCard(item, badge) {
         (item.hasPaste
           ? '<button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="' + esc(id) + '">⎘</button>'
           : '') +
+        pinButtonHtml(id) +
       '</summary>' +
       '<div class="body">' +
         '<div class="meta-block">' +
@@ -1980,14 +2401,34 @@ function renderWorkCatalog() {
     root.innerHTML = '<p class="note">Каталог не загружен — проверь <code>dialog-restore-work-catalog.js</code> рядом с HTML.</p>';
     return;
   }
+  const pinnedWork = [];
+  const pinnedSet = new Set();
+  pinsState.ids.forEach(id => {
+    if (INIT_HOME_ORDER.indexOf(id) >= 0) return;
+    const hit = catalogItemById(id);
+    if (!hit) return;
+    pinnedWork.push(hit);
+    pinnedSet.add(id);
+  });
   const parts = [];
+  parts.push(
+    '<div id="work-pinned-wrap" class="pinned-wrap"' + (pinnedWork.length ? '' : ' hidden') + '>' +
+      sectionBarHtml('sec-pinned', 'Pinned') +
+      (pinnedWork.length
+        ? pinnedWork.map(h => renderWorkCard(h.item, h.badge === 'Frequent' ? 'Pinned' : h.badge)).join('\n')
+        : '<p class="pinned-empty">Нет pinned work-промптов — нажми ☆ на карточке.</p>') +
+    '</div>'
+  );
   if (cat.frequent && cat.frequent.length) {
-    parts.push(sectionBarHtml('sec-frequent', 'Частые (prompts-manual)'));
-    cat.frequent.forEach(item => { parts.push(renderWorkCard(item, 'Frequent')); });
+    const freqLeft = cat.frequent.filter(item => item && !pinnedSet.has(item.id));
+    if (freqLeft.length) {
+      parts.push(sectionBarHtml('sec-frequent', 'Частые (prompts-manual)'));
+      freqLeft.forEach(item => { parts.push(renderWorkCard(item, 'Frequent')); });
+    }
   }
   const order = cat.categoryOrder || Object.keys(cat.categories || {});
   order.forEach(key => {
-    const list = (cat.categories && cat.categories[key]) || [];
+    const list = ((cat.categories && cat.categories[key]) || []).filter(item => item && !pinnedSet.has(item.id));
     if (!list.length) return;
     parts.push(sectionBarHtml('sec-' + key, 'prompts/' + esc(key) + '/'));
     list.forEach(item => { parts.push(renderWorkCard(item, key)); });
@@ -1999,14 +2440,25 @@ function collectSectionEls() {
   const list = [];
   const mark = document.getElementById('sec-markstack');
   if (mark) list.push(mark);
-  document.querySelectorAll('#work-main h2.section-h[id]').forEach(el => list.push(el));
+  const hir = document.getElementById('sec-high-invent-risk');
+  if (hir) list.push(hir);
+  const pinned = document.getElementById('sec-pinned');
+  if (pinned && !document.getElementById('work-pinned-wrap')?.hidden) list.push(pinned);
+  document.querySelectorAll('#work-main h2.section-h[id]').forEach(el => {
+    if (el.id === 'sec-pinned') return;
+    list.push(el);
+  });
   return list;
 }
 function sectionJumpButtonsFor(heading) {
   if (!heading) return [];
-  if (heading.id === 'sec-markstack') {
-    const spot = document.getElementById('method-spotlight');
-    return spot ? Array.from(spot.querySelectorAll('.sec-jump')) : [];
+  if (heading.id === 'sec-markstack' || heading.id === 'sec-high-invent-risk') {
+    const card = heading.closest('.spotlight');
+    return card ? Array.from(card.querySelectorAll('.sec-jump')) : [];
+  }
+  if (heading.id === 'sec-pinned') {
+    const wrap = heading.closest('#work-pinned-wrap');
+    return wrap ? Array.from(wrap.querySelectorAll('.sec-jump')) : [];
   }
   const bar = heading.closest('.section-bar');
   return bar ? Array.from(bar.querySelectorAll('.sec-jump')) : [];
@@ -2045,7 +2497,7 @@ function copyPromptById(id, btn) {
     }
   }
   if (!pre) {
-    if (currentSurface() === 'work' || id === 'shared-verify' || id === 'markstack-spotlight') {
+    if (currentSurface() === 'work' || id === 'shared-verify' || id === 'markstack-spotlight' || id === 'high-invent-risk-spotlight') {
       pre = document.getElementById('pre-' + id);
     } else {
       const m = currentMode();
@@ -2091,6 +2543,13 @@ document.addEventListener('click', (e) => {
     } catch (_) { /* webview may block; @path already copied */ }
     return;
   }
+  const pinBtn = e.target.closest('button.pin');
+  if (pinBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    togglePin(pinBtn.getAttribute('data-pin'));
+    return;
+  }
   const jumpBtn = e.target.closest('button.sec-jump');
   if (jumpBtn) {
     e.preventDefault();
@@ -2100,7 +2559,10 @@ document.addEventListener('click', (e) => {
     let fromEl = null;
     const bar = jumpBtn.closest('.section-bar');
     if (bar) fromEl = bar.querySelector('h2.section-h[id]');
-    else if (jumpBtn.closest('#method-spotlight')) fromEl = document.getElementById('sec-markstack');
+    else {
+      const spotCard = jumpBtn.closest('#method-spotlight .spotlight');
+      if (spotCard) fromEl = spotCard.querySelector('h2.spotlight-title[id]');
+    }
     if (fromEl) jumpSection(fromEl, dir);
     return;
   }
@@ -2121,6 +2583,17 @@ document.addEventListener('click', (e) => {
   }
 });
 document.getElementById('q').addEventListener('input', applyFilter);
+document.getElementById('btn-save-pins').addEventListener('click', downloadPinsFile);
+document.getElementById('btn-copy-pins').addEventListener('click', copyPinsJson);
+
+document.querySelectorAll('#init-main > details.card').forEach(card => {
+  if (card.id) INIT_HOME_ORDER.push(card.id);
+});
+pinsState = mergePinsBoot();
+pinsBrowserOk = writePinsBrowser(pinsState);
+updatePinsStoreStatus();
+ensureInitPinButtons();
+applyInitPins();
 renderWorkCatalog();
 updateSectionJumpDisabled();
 document.querySelectorAll('details.card .name').forEach(el => {

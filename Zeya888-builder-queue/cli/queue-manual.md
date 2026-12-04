@@ -491,6 +491,38 @@ python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --pr
 
 `K` — из `--list`. Tests: `cd amanita/arweave-uploader && node -v`. Pipeline — [amanita-arweave-story-execution-pipeline.md](../../../amanita/arweave-uploader/docs/tasks/amanita-arweave-story-execution-pipeline.md).
 
+## 5t. Профиль `connector` (Vite+TS+Vitest+Playwright+viem — focus `doge-connector/`; alias ≠ folder)
+
+`--project connector` — активен. Active pkg: `pkg-000000-20261126-bootstrap` → **ok 1 paths** (profile marker). Контракт: [connector-operator-contract.md](../contracts/connector-operator-contract.md). Runtime plan: `.cursor/plans/Connector_builder.plan.md`. **Fixed plan:** @attach + workflow §P3/P6 — не Build на файле. **Next:** author `STORY-CONN-*` → P1.3 (REQs Present under `doge-connector/docs/requirements/`). **Alias ≠ folder:** `connector` → `doge-connector/` (own nested `.git`).
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project connector --verify
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project connector --list
+```
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project connector \
+  --write-build-window --window-flat-start 1 --window-flat-end K
+```
+
+`K` — из `--list`. Tests: `cd doge-connector && npm test`. Pipeline — [connector-story-execution-pipeline.md](../../../doge-connector/docs/tasks/connector-story-execution-pipeline.md).
+
+## 5u. Профиль `amanita-system` (WordPress/WooCommerce LLM kit — focus `clients/`; ≠ blockchain amanita-*; Alvasar OOS)
+
+`--project amanita-system` — активен. Active pkg: `pkg-000000-20261203-bootstrap` → **ok 1 paths** (profile marker). Контракт: [amanita-system-operator-contract.md](../contracts/amanita-system-operator-contract.md). Runtime plan: `.cursor/plans/Amanita-system_builder.plan.md`. **Fixed plan:** @attach + workflow §P3/P6 — не Build на файле. **Next:** author `STORY-AMS-*` → P1.3 (ROADMAP / SYSTEM-STATE via PA). **tasks_dir override:** `clients/tasks` (нет `clients/docs/`). Own nested `.git` (repo amanita-system).
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-system --verify
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-system --list
+```
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-system \
+  --write-build-window --window-flat-start 1 --window-flat-end K
+```
+
+`K` — из `--list`. Tests: `cd clients && python3 -I -B templates/tools/system-check.py`. Pipeline — [amanita-system-story-execution-pipeline.md](../../../clients/tasks/amanita-system-story-execution-pipeline.md).
+
 ## 6. Профиль `taxonomy` (queueless meta-script)
 
 **Taxonomy Cycle Builder** — ручной цикл обновления меток (телеметрия → решения → патчи gateway + spa). **Не** pkg-очередь: нет `--list`, `--write-build-window`, `pkg-*.yaml`.
