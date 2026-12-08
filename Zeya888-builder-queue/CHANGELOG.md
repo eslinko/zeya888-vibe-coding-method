@@ -1,5 +1,10 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.90 — 2026-12-08
+
+- Docs: HARD LOCK `$dialogTitle` ↔ card `id` ↔ restore `@extract` path — [`tools/dialog-restore-console.md`](./tools/dialog-restore-console.md) § Extract docking; risks (silent miss / orphan / false Present); sync extract README + [`migration-dialog-restore-extract.md`](./prompts/migration/migration-dialog-restore-extract.md) + root-cross
+- Note: stale extracts moved under `analysis/dialog-restore-extracts/archive/` (re-author into folder root for Stage-2)
+
 ## 1.4.89 — 2026-12-04
 
 - Fix: dialog-restore pins survive page reload — browser triple-store (`localStorage` + `sessionStorage` + `window.name`); empty `.local.js` stub ignored in merge; toolbar status `pins: ok` / `pins: Save pins`

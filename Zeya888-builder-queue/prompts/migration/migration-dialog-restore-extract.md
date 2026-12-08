@@ -41,6 +41,8 @@
 
 Slug: kebab от `$dialogTitle` (точное sidebar имя). Пример: `AIBridge O` → `aibridge-o-extract.md`.
 
+**HARD LOCK (docking to restore console):** если цель — Copy из [`dialog-restore-console.html`](../../tools/dialog-restore-console.html) mode **Восстановить**, то `$dialogTitle` **обязан** = `data-title` целевой карточки, а `slug` **обязан** = card `id` = basename в stage-2 `@…/dialog-restore-extracts/{slug}-extract.md`. Два места (этот промпт пишет файл; HTML жёстко `@`-ит path) — без registry. Иначе: тихий промах restore / extract-сирота. SSOT + риски: [`../../tools/dialog-restore-console.md`](../../tools/dialog-restore-console.md) § Extract docking → HARD LOCK.
+
 ---
 
 ## Copy-paste
@@ -141,4 +143,5 @@ STOP unless operator asks follow-up.
 - Hard `@` in paste = analysis.mdc + this prompt + restore-extracts README + MANIFEST; bootstrap path resolved by `$dialogType` from disk.
 - Outputs live under `$extractOutDir` (default `analysis/dialog-restore-extracts/`), not under `prompts/` or `tools/`.
 - Name ≠ create: do not materialize product stubs because extract names them.
-- HTML актуализация — только по отдельному ask после заполнения папки.
+- HTML актуализация — только по отдельному ask после заполнения папки (этот промпт **не** правит console).
+- **Перед Write:** если docking к существующей карточке — сверь `$dialogTitle` / out path с `data-title` / `id` / `@extract` в HTML; при mismatch STOP и спроси оператора (не invent новый slug «рядом»).

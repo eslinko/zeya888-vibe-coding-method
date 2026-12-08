@@ -64,6 +64,27 @@ Do **not** invent Builder (**B**) cards unless operator explicitly asks.
 - Bootstrap paste (`pre-{slug}-bootstrap`) is always Stage1 before `\n---\nAFTER`.
 - Author extracts via migration restore-extract / root-cross / fixup prompts — not by inventing packs for silent HTML completeness.
 
+### HARD LOCK — `$dialogTitle` ↔ card `id` ↔ `@extract` path
+
+Два разных места, **одно** обязательное совпадение (отдельного registry нет):
+
+| Место | Что задаёт имя |
+|-------|----------------|
+| [`migration-dialog-restore-extract.md`](../prompts/migration/migration-dialog-restore-extract.md) (и root-cross) | `slug = kebab($dialogTitle)` → пишет `{slug}-extract.md` |
+| Этот HTML | `id="{slug}"` + `data-title` + (если есть stage-2) жёсткая строка `@…/dialog-restore-extracts/{slug}-extract.md` |
+
+**Правило:** для стыковки с существующей карточкой `$dialogTitle` = точный `data-title` карточки → kebab = `id` → файл = путь в restore `@`. Консоль **не** сканирует папку и **не** обновляется при создании extract.
+
+**Риски при расхождении** (проверено по коду HTML + промпта):
+
+1. **Тихий промах restore** — Copy «Восстановить» `@`-ит путь карточки; файл лежит под другим slug → Cursor не подтягивает контекст / broken attach; оператор думает, что «восстановил», а overlay нет.
+2. **Сирота на диске** — extract написан (`capybara-v-main-extract.md`), карточка ждёт `capybara-v-extract.md` → pack не участвует в wipe-restore из console.
+3. **Ложное чувство полноты** — extract «есть», stage-2 в paste есть, но имена разные → smoke «файл Present» врёт относительно того `@`, который реально копируется.
+4. **Дубли / рассинхрон** — правят один path, пользуются другим; tip-fixup и HTML merge расходятся.
+5. **Новый sidebar title без карточки** — extract создаётся по title, в HTML нет `id`/`@` → из console восстановить нельзя, пока отдельный ask не добавит карточку + stage-2.
+
+**Перед extract:** открой карточку в HTML → скопируй `data-title` / `id` → в `$dialogTitle` только это (не «Capybara V Main», если карточка `Capybara V` / `capybara-v`).
+
 ## Adding a new profile → O + V cards
 
 After [`add-builder-profile.md`](../guides/add-builder-profile.md) materializes `profiles.yaml` + contract (+ workflow-console §1.1):
@@ -94,8 +115,9 @@ Stores so pins survive **page reload** and (with Save) **Grok Build browser wipe
 ## Forbidden
 
 - Invent extract files «so the path exists».
+- Writing extract under a slug that ≠ target card `id` / restore `@…/{slug}-extract.md` (see HARD LOCK above).
 - One-sided Cursor skill dual-sync edits.
-- Claiming restore mode without disk extract Present.
+- Claiming restore mode without disk extract Present **at the exact `@` path** in the restore paste.
 - Mixing `$clientId` Root cards with `builder_project` O/V keys.
 - Hand-editing `dialog-restore-work-catalog.js` (regenerate instead).
 - Committing operator pin state (`dialog-restore-pins.local.js`).

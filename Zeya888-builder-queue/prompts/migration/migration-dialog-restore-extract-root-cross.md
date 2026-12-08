@@ -50,6 +50,8 @@ Applies to **both** `$rootKind` (parent→child may close; residual tip still ne
 
 Slug: kebab от `$dialogTitle`. Примеры: `Alvasar Root` → `alvasar-root-extract.md`; `Cross-project system analysis` → `cross-project-system-analysis-extract.md`.
 
+**HARD LOCK:** для restore-console docking `$dialogTitle` = card `data-title`, slug = card `id` = `@…/{slug}-extract.md` в restore paste. Расхождение → тихий промах wipe-restore. SSOT: [`../../tools/dialog-restore-console.md`](../../tools/dialog-restore-console.md) § Extract docking → HARD LOCK.
+
 ---
 
 ## Copy-paste
@@ -167,4 +169,5 @@ STOP unless operator asks follow-up.
 - Outputs under `$extractOutDir` (default `analysis/dialog-restore-extracts/`).
 - Prefer **this** prompt over generic restore-extract when dialog is Root / Cross / system-root.
 - Existing pack tip-drift → fixup prompt, not silent invent in HTML.
-- HTML актуализация — только по отдельному ask после заполнения папки.
+- HTML актуализация — только по отдельному ask после заполнения папки (этот промпт **не** правит console).
+- Перед Write при docking к карточке: сверь out path с HTML `@extract`; mismatch → STOP / спроси оператора.
