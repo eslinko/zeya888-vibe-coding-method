@@ -1,7 +1,7 @@
 # Training 01 — How the system works
 
 **Category:** teaching · **Route:** A and B  
-**Next:** [`02-how-the-operator-steers.md`](./02-how-the-operator-steers.md)  
+**Next:** [`01b-method-skills-and-expert.md`](./01b-method-skills-and-expert.md)  
 **Human entry:** [`../../curriculum/human-entry-manual.md`](../../curriculum/human-entry-manual.md)
 
 ---
@@ -49,14 +49,14 @@ Give feedback. Note gaps.
 ## End — Handoff block (required)
 Output exactly:
 
-### Learning summary (for dialog 02)
+### Learning summary (for dialog 01b)
 Understood: …
 Still unclear: …
-Ready for: dialog 02
+Ready for: dialog 01b
 Route: A | B | not chosen
 Not ready for solo operation of all decisions: yes (normal after 01)
 
-Then STOP. Tell human to open a NEW chat, paste handoff + copy-paste from 02-how-the-operator-steers.md.
+Then STOP. Tell human to open a NEW chat, paste handoff + copy-paste from 01b-method-skills-and-expert.md.
 ```
 
 ---

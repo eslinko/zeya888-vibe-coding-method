@@ -123,7 +123,7 @@ flowchart TB
 | [`guides/add-builder-profile.md`](./guides/add-builder-profile.md) | SSOT bootstrap нового профиля + Gateway clone |
 | [`guides/from-cross-project-req-to-story-packages.md`](./guides/from-cross-project-req-to-story-packages.md) | EN: parent REQ → child REQ → tech arch → STORY/ADMIN (architect sequence) |
 | [`integration/cursor-setup.md`](./integration/cursor-setup.md) | Cursor wiring: method pack ↔ skill ↔ rule ↔ builder plan |
-| [`integration/cursor-skills/`](./integration/cursor-skills/) | Portable Cursor skills SSOT (`builder-session`, **Zeya888**, **orchestrator**, **validator**); dual-sync — [`README`](./integration/cursor-skills/README.md) |
+| [`integration/cursor-skills/`](./integration/cursor-skills/) | Portable Cursor skills SSOT (`builder-session`, **Zeya888** method-ops, **Zeya888 Method Expert**, **orchestrator**, **validator**); dual-sync — [`README`](./integration/cursor-skills/README.md) |
 | [`tools/dialog-restore-console.html`](./tools/dialog-restore-console.html) | Surfaces: **Инициализация** (restore/fresh) / **Рабочие промпты**; Method Zeya888 = skill + extract |
 | [`tools/dialog-restore-console.md`](./tools/dialog-restore-console.md) | Operator manual: surfaces + modes + catalog rebuild + new-profile O/V checklist |
 | [`tools/build-dialog-restore-work-catalog.py`](./tools/build-dialog-restore-work-catalog.py) | Generate [`dialog-restore-work-catalog.js`](./tools/dialog-restore-work-catalog.js) from `prompts/` + prompts-manual |

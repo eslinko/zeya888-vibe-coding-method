@@ -25,7 +25,7 @@
 | `execution_skill_primary` | Slug execution skill для P1/P3 (напр. `python-pro`, `react-expert`) |
 | `execution_skill_fallback` | Опционально: запасной slug (напр. `javascript-pro` для spa) |
 | `execution_skill_path` | Путь к SKILL.md от корня workspace — SSOT для `@` attach при code changes |
-| `queueless` | `true` — только `--verify` (напр. `taxonomy`) |
+| `queueless` | `true` — только `--verify` (+ `verify_paths`); **waives** operator contract, ips, workflow-console, dialog-restore O/V, active-packages / pointer / pipeline (напр. `taxonomy`). Checklist: [`add-builder-profile.md`](../guides/add-builder-profile.md) §1 |
 | `verify_paths` | Список файлов для queueless verify |
 
 **Execution skill:** данные в `profiles.yaml`; логика резолва и override task README — [builder-session/SKILL.md](../../../../.cursor/skills/builder-session/SKILL.md) §Execution skill resolution.

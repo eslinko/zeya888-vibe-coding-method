@@ -63,6 +63,7 @@ Do **not** invent Builder (**B**) cards unless operator explicitly asks.
 - Stage-2 appears **only** in restore paste (`pre-{slug}`).
 - Bootstrap paste (`pre-{slug}-bootstrap`) is always Stage1 before `\n---\nAFTER`.
 - Author extracts via migration restore-extract / root-cross / fixup prompts — not by inventing packs for silent HTML completeness.
+- **Honesty rule:** `@…/dialog-restore-extracts/{slug}-extract.md` in HTML only if the file exists in the extracts **root** (not under `archive/`). Archived/missing packs → restore paste = Stage1 bootstrap only until re-authored.
 
 ### HARD LOCK — `$dialogTitle` ↔ card `id` ↔ `@extract` path
 

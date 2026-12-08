@@ -11,6 +11,7 @@
 |-------|---------|----------|
 | `builder-session` | `.cursor/skills/builder-session/SKILL.md` | `integration/cursor-skills/builder-session/SKILL.md` |
 | **Zeya888** (method-ops) | `.cursor/skills/zeya888/SKILL.md` | `integration/cursor-skills/zeya888/SKILL.md` |
+| **Zeya888 Method Expert** | `.cursor/skills/zeya888-method-expert/SKILL.md` | `integration/cursor-skills/zeya888-method-expert/SKILL.md` |
 | **orchestrator** (OP) | `.cursor/skills/orchestrator/SKILL.md` | `integration/cursor-skills/orchestrator/SKILL.md` |
 | **validator** (VAL) | `.cursor/skills/validator/SKILL.md` | `integration/cursor-skills/validator/SKILL.md` |
 
@@ -20,11 +21,14 @@
 
 ```bash
 mkdir -p .cursor/skills/builder-session .cursor/skills/zeya888 \
+  .cursor/skills/zeya888-method-expert \
   .cursor/skills/orchestrator .cursor/skills/validator
 cp docs/methodology/Zeya888-builder-queue/integration/cursor-skills/builder-session/SKILL.md \
   .cursor/skills/builder-session/SKILL.md
 cp docs/methodology/Zeya888-builder-queue/integration/cursor-skills/zeya888/SKILL.md \
   .cursor/skills/zeya888/SKILL.md
+cp docs/methodology/Zeya888-builder-queue/integration/cursor-skills/zeya888-method-expert/SKILL.md \
+  .cursor/skills/zeya888-method-expert/SKILL.md
 cp docs/methodology/Zeya888-builder-queue/integration/cursor-skills/orchestrator/SKILL.md \
   .cursor/skills/orchestrator/SKILL.md
 cp docs/methodology/Zeya888-builder-queue/integration/cursor-skills/validator/SKILL.md \

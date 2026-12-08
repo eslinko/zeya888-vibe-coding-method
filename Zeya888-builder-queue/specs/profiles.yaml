@@ -172,7 +172,9 @@ projects:
     execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/typescript-pro/SKILL.md
 
   zeya888:
-    enabled: true
+    # WP focus zeya888.me Absent; live zeya888/ = zeya888-brand. Re-enable only with real tasks tree.
+    # (no inline comment on enabled: — CLI _parse_simple_yaml_mapping requires bare true/false)
+    enabled: false
     focus_folder: zeya888.me
     tasks_dir: zeya888.me/docs/tasks
     active_packages_dir: zeya888-active-packages

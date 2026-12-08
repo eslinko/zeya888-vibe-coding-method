@@ -17,6 +17,8 @@
 @.cursor/rules/analysis.mdc
 @.cursor/rules/zeya888-operator-method.mdc
 @.cursor/rules/builder-operator-habits.mdc
+@.cursor/skills/zeya888-method-expert/SKILL.md
+@.cursor/skills/zeya888/SKILL.md
 @docs/methodology/Zeya888-builder-queue/MANIFEST.md
 @docs/methodology/Zeya888-builder-queue/core/workflow.md
 @docs/methodology/Zeya888-builder-queue/core/session-starter.md
@@ -40,6 +42,7 @@ Claims только path-based; если не найдено — Unknown.
 - Кратко: что такое Zeya888 Builder Queue и для чего он применяется в этом workspace.
 - Распиши роли OP/BLD/VAL и цикл PA/P0–P8.
 - Покажи, где читать SSOT по методу (файлы/пути).
+- Раздели skills: **Method Expert** (`zeya888-method-expert`) = объяснить/критиковать метод; **method-ops** (`zeya888`) = wipe restore / profiles / dual-sync; product queue = `builder-session`. Не смешивать.
 
 2) PROJECT SNAPSHOT (где работаем)
 - Разреши `builder_project` через profiles.yaml.

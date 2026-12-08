@@ -510,7 +510,8 @@
   </div>
 
   <script>
-    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'zeya888', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave', 'connector', 'amanita-system']; // amanita-bot..arweave = blockchain under amanita/; amanita-system = WP kit under clients/ (Alvasar OOS); connector = doge-connector
+    // zeya888 omitted: profiles.yaml enabled:false (zeya888.me Absent). PROJECT_PROFILES.zeya888 kept as historical footprint.
+    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave', 'connector', 'amanita-system']; // amanita-bot..arweave = blockchain under amanita/; amanita-system = WP kit under clients/ (Alvasar OOS); connector = doge-connector
 
     const PROJECT_PROFILES = {
       gateway: {
@@ -587,6 +588,7 @@
         hasUxPipeline: false,
         backlog_index: 'landing/docs/tasks/backlog-stories/INDEX.md',
       },
+      // Historical: enabled:false in profiles.yaml — not in BUILDER_PROJECTS until zeya888.me tasks exist.
       zeya888: {
         project: 'zeya888',
         tasks_dir: 'zeya888.me/docs/tasks',
@@ -597,6 +599,7 @@
         execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md',
         hasUxPipeline: false,
         backlog_index: 'zeya888.me/docs/tasks/backlog-stories/INDEX.md',
+        enabled: false,
       },
       arweave: {
         project: 'arweave',

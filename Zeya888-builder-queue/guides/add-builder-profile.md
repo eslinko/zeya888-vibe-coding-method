@@ -67,11 +67,13 @@ source_split: full | partial
 
 ## §1 Checklist (13 шагов)
 
+**Queueless** (`queueless: true` в YAML, напр. `taxonomy`): обязательны только intake/`profiles.yaml`/`verify_paths` + `--verify`. **Не** требуются: operator contract, ips row, workflow-console, dialog-restore O/V, active-packages / pointer / pipeline / build-windows. См. [`profiles-fields.md`](../specs/profiles-fields.md) `queueless`.
+
 1. [ ] **Intake** — файл `specs/profile-intakes/{profile_key}.yaml` (`profile_key` + `focus_folder` + overrides)
 2. [ ] **`profiles.yaml`** — блок `projects.{profile_key}` ([`profiles-fields.md`](../specs/profiles-fields.md))
-3. [ ] **`input-package-spec.md`** — строка в таблице §2
-4. [ ] **`workflow-console.html`** — `BUILDER_PROJECTS` + `PROJECT_PROFILES.{profile_key}` (§1.1)
-5. [ ] **Tasks SSOT** в `{tasks_dir}/`:
+3. [ ] **`input-package-spec.md`** — строка в таблице §2 *(skip if queueless)*
+4. [ ] **`workflow-console.html`** — `BUILDER_PROJECTS` + `PROJECT_PROFILES.{profile_key}` (§1.1) *(skip if queueless)*
+5. [ ] **Tasks SSOT** в `{tasks_dir}/`: *(skip queue SSOT if queueless)*
    - `{profile_key}-active-packages/` + `pkg-bootstrap-pending.yaml` или migrated pkg
    - `{profile_key}-active-package.current.yaml`
    - `bullrun-launch-index.md`
@@ -79,9 +81,9 @@ source_split: full | partial
    - `{profile_key}-story-execution-pipeline.md`
    - `run-reports/{profile_key}-build-windows/README.md`
 6. [ ] **Split** (если `source_profile`) — migrate pkg paths, narrow source bullrun/INDEX/contract
-7. [ ] **`{profile_key}-operator-contract.md`** — по образцу scripts/identity + fixed-plan §1
-8. [ ] **`.cursor/plans/{TitleCase(profile_key)}_builder.plan.md`** — **Gateway structural clone** (§2 ниже)
-9. [ ] **Propagation:** `workflow.md` §profiles, `session-starter.md`, `queue-manual.md` §5x, `MANIFEST.md`, `builder-session/SKILL.md`, `builder-operator-habits.mdc`
+7. [ ] **`{profile_key}-operator-contract.md`** — по образцу scripts/identity + fixed-plan §1 *(skip if queueless)*
+8. [ ] **`.cursor/plans/{TitleCase(profile_key)}_builder.plan.md`** — **Gateway structural clone** (§2 ниже) *(queueless: plan optional / project-specific)*
+9. [ ] **Propagation:** `workflow.md` §profiles, `session-starter.md`, `queue-manual.md` §5x, `MANIFEST.md`, `builder-session/SKILL.md`, `builder-operator-habits.mdc` *(narrow for queueless)*
 10. [ ] **`--verify`** — `python3 …/builder_resolve_queue.py --project {profile_key} --verify`
 11. [ ] **VERSION / CHANGELOG** — bump methodology
 12. [ ] **Не** Build на `*_builder.plan.md` — @attach + workflow §P3/P6

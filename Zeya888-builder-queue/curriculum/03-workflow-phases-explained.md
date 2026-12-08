@@ -5,7 +5,8 @@
 
 Каждая секция — *что происходит* и *роль архитектора*. Промпты для вставки — только в workflow.
 
-**Два skill:** [`builder-session/SKILL.md`](../../../../.cursor/skills/builder-session/SKILL.md) — процесс (pkg, verify, фазы); **execution skill** — язык проекта (`python-pro`, `react-expert`, …) из [`profiles.yaml`](../specs/profiles.yaml), резолв в builder-session §Execution skill resolution. Workflow-промпты универсальны; стек не зашит в §P1–P8.
+**Product skills:** [`builder-session/SKILL.md`](../../../../.cursor/skills/builder-session/SKILL.md) — процесс (pkg, verify, фазы); **execution skill** — язык проекта (`python-pro`, `react-expert`, …) из [`profiles.yaml`](../specs/profiles.yaml), резолв в builder-session §Execution skill resolution. Workflow-промпты универсальны; стек не зашит в §P1–P8.  
+**Method questions** (как устроен метод / process anomalies / правка method-доков) — [`zeya888-method-expert/SKILL.md`](../../../../.cursor/skills/zeya888-method-expert/SKILL.md), не builder-session; обучение: [`../prompts/training/01b-method-skills-and-expert.md`](../prompts/training/01b-method-skills-and-expert.md).
 
 ---
 

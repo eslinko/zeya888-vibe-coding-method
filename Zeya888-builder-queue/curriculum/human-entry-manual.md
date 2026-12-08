@@ -92,6 +92,7 @@ Paste that block at the **start** of the next chat together with the next prompt
 | Step | Dialogue | File |
 |------|----------|------|
 | 1 | How the system works | [`../prompts/training/01-how-the-system-works.md`](../prompts/training/01-how-the-system-works.md) |
+| 1b | Method skills and Method Expert | [`../prompts/training/01b-method-skills-and-expert.md`](../prompts/training/01b-method-skills-and-expert.md) |
 | 2 | How the operator steers work | [`../prompts/training/02-how-the-operator-steers.md`](../prompts/training/02-how-the-operator-steers.md) |
 | 3A | Connect your project (tech route) | [`../prompts/training/03a-connect-your-project-tech.md`](../prompts/training/03a-connect-your-project-tech.md) |
 | 3B | Project brief (fintech route) | [`../prompts/training/03b-project-brief-fintech.md`](../prompts/training/03b-project-brief-fintech.md) |
@@ -101,6 +102,23 @@ Paste that block at the **start** of the next chat together with the next prompt
 After **3B** → read [`../guides/consultation-positioning.md`](../guides/consultation-positioning.md) and prepare to contact the author.  
 After **4A** → operative starts: [`../core/session-starter.md`](../core/session-starter.md) and curriculum modules 01–06 via [`learning-path.md`](./learning-path.md).  
 Optional **5A** when intake is live UI residual / screens+comments before Apply — then operative [`../prompts/architect/markstack-intake.md`](../prompts/architect/markstack-intake.md).
+
+---
+
+## 6b. Ongoing — Method Expert skill
+
+After training (or anytime you need method advice without running a product queue):
+
+**Preferred (bridged):** chat sidebar **Zeya888** restored from console (dual-`@` method-ops + Method Expert) — ask method questions in the same chat.
+
+**Or standalone Expert chat:**
+
+1. Open a **new** chat (sidebar name e.g. **Zeya888 Method** / **Zeya888 Expert**).
+2. Attach [`.cursor/skills/zeya888-method-expert/SKILL.md`](../../../.cursor/skills/zeya888-method-expert/SKILL.md) (and [`.cursor/rules/analysis.mdc`](../../../.cursor/rules/analysis.mdc) when claims matter).
+3. Ask one clear method question (how a phase works, process anomaly, method-doc change advice).
+
+**Not** Method Expert intents: wipe restore / add-profile / dual-sync file ops → method-ops [`.cursor/skills/zeya888/SKILL.md`](../../../.cursor/skills/zeya888/SKILL.md); product P1–P8 → [`builder-session`](../../../.cursor/skills/builder-session/SKILL.md).  
+Teaching dialog that drills this map: training **01b**.
 
 ---
 

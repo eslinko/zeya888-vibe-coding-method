@@ -17,36 +17,37 @@
 
 ## Two learning routes
 
-Both start with the entry manual and dialogues **1 → 2**. Then they branch.
+Both start with the entry manual and dialogues **1 → 1b → 2**. Then they branch.
 
 ### Shared intro (everyone)
 
 1. [`human-entry-manual.md`](./human-entry-manual.md) — choose route, open chat, paste prompt  
 2. Training **01** — how the system works  
-3. Training **02** — how the operator steers work  
+3. Training **01b** — method skills and Method Expert (`@` skill ritual; vs method-ops / builder-session)  
+4. Training **02** — how the operator steers work  
 
 ### Route A — technical operator (+ own agents)
 
 **Expected outcome:** understand the system, connect the project, run the cycle from documentation yourself.
 
-4. Training **03A** — connect your project (adaptation plan; no demo code/pkg)  
-5. Training **04A** — first managed work session (only after explicit human go-ahead)  
-6. Then — curriculum modules 1–6 below and [`../core/session-starter.md`](../core/session-starter.md)  
-7. Optional training **05A** — Markstack (L1→L1.5→L2) when residual / screens → stories before Apply ([`../prompts/training/05a-markstack-story-intake.md`](../prompts/training/05a-markstack-story-intake.md))
+5. Training **03A** — connect your project (adaptation plan; no demo code/pkg)  
+6. Training **04A** — first managed work session (only after explicit human go-ahead)  
+7. Then — curriculum modules 1–6 below and [`../core/session-starter.md`](../core/session-starter.md)  
+8. Optional training **05A** — Markstack (L1→L1.5→L2) when residual / screens → stories before Apply ([`../prompts/training/05a-markstack-story-intake.md`](../prompts/training/05a-markstack-story-intake.md))
 
 ### Route B — fintech vibe-coder
 
 **Expected outcome:** understand value and shape, your role, prepare a brief for guided adoption. **Do not** claim readiness for solo operation of every engineering decision.
 
-4. Training **03B** — project brief  
-5. [`../guides/consultation-positioning.md`](../guides/consultation-positioning.md) — self-serve vs guided adoption  
-6. Stop at contacting the author (contact in the memo)
+5. Training **03B** — project brief  
+6. [`../guides/consultation-positioning.md`](../guides/consultation-positioning.md) — self-serve vs guided adoption  
+7. Stop at contacting the author (contact in the memo)
 
 ---
 
 ## Curriculum modules (reference / after learning dialogs)
 
-These files are **explanations + pointers to operative**. They **do not replace** training 01–02.  
+These files are **explanations + pointers to operative**. They **do not replace** training 01–01b–02.  
 [`01-first-session.md`](./01-first-session.md) = **operative** Phase 0 onboarding, not the “how the system works” training dialog.
 
 | # | Topic | Human (explanations) | Operative (prompts / spec) | Outcome |
@@ -75,7 +76,7 @@ These files are **explanations + pointers to operative**. They **do not replace*
 
 ## Order (short)
 
-1. Entry manual → training 01 → 02.  
+1. Entry manual → training 01 → **01b** → 02.  
 2. Branch A: 03A → 04A → modules 1–6 / starter → optional **05A** (Markstack) if residual intake.  
 3. Branch B: 03B → consultation memo → contact the author.  
 4. Module 6 + workflow §PA — **before** first P1 if intake is raw.  

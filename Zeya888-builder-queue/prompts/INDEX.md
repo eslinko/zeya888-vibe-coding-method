@@ -32,7 +32,9 @@
 | [`architect/req-to-frontend-mixed-package.md`](./architect/req-to-frontend-mixed-package.md) | FE mixed REQ → classify ui_first/tech_first; ADMIN projected + STORY in one NEW pkg |
 | [`architect/markstack-intake.md`](./architect/markstack-intake.md) | Residual / screens → Markstack L1→L1.5→L2 story intake (pre-Apply); guide [`../guides/markstack.md`](../guides/markstack.md) |
 
-**Method skill (Cursor):** `.cursor/skills/zeya888/` — method-ops dialog **Zeya888** (not product `builder-session`). Console UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) — surface **Инициализация** / **Рабочие промпты**.  
+**Method skills (Cursor):**  
+- **method-ops** — `.cursor/skills/zeya888/` — wipe restore / profiles / dual-sync / bridges (dialog **Zeya888**; not product `builder-session`). Console card **Zeya888** dual-`@` ops **+** Method Expert (compose bridge). Console UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) — surface **Инициализация** / **Рабочие промпты**.  
+- **Method Expert** — `.cursor/skills/zeya888-method-expert/` — explain / critique method, process anomalies, teaching pointers (not wipe/profile ops). Bridged into **Zeya888** chat; standalone Expert chat still OK. Teaching dialog: [`training/01b-method-skills-and-expert.md`](./training/01b-method-skills-and-expert.md). Dual-sync: [`../integration/cursor-skills/README.md`](../integration/cursor-skills/README.md).
 **Частые snip’ы:** [`architect/prompts-manual.md`](./architect/prompts-manual.md) → Work → Frequent (rebuild: [`../tools/build-dialog-restore-work-catalog.py`](../tools/build-dialog-restore-work-catalog.py)).
 
 **Human guide (EN):** [`../guides/from-cross-project-req-to-story-packages.md`](../guides/from-cross-project-req-to-story-packages.md) — sequence parent → child REQ → tech arch → STORY/ADMIN (DOGE **or** client branch). Client model: [`../guides/client-tenancy.md`](../guides/client-tenancy.md). REQ7 ready fences (RU): [`../../../requirements backlog/REQ7-architect-copy-paste-process.md`](../../../requirements%20backlog/REQ7-architect-copy-paste-process.md).

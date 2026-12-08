@@ -8,7 +8,7 @@
 |-----------|----------------|-------------------------|--------------------|
 | Method docs + CLI + specs + curriculum + training prompts | `docs/methodology/Zeya888-builder-queue/` | **Yes** | Copy/symlink the folder |
 | Operator contracts, templates | inside methodology | **Yes** | — |
-| Cursor skill | Runtime: `builder-session` · `zeya888` · `orchestrator` · `validator` · Portable: [`cursor-skills/`](./cursor-skills/) | **Yes** | **Dual-sync** ([`cursor-skills/README.md`](./cursor-skills/README.md)). OP/VAL chats: role skills. Wipe UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) |
+| Cursor skill | Runtime: `builder-session` · `zeya888` · `zeya888-method-expert` · `orchestrator` · `validator` · Portable: [`cursor-skills/`](./cursor-skills/) | **Yes** | **Dual-sync** ([`cursor-skills/README.md`](./cursor-skills/README.md)). Method Q&A: Method Expert. OP/VAL chats: role skills. Wipe UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) |
 | Cursor rule | `.cursor/rules/builder-operator-habits.mdc` (+ `analysis.mdc`) | **No** (workspace; habits also in cursor-rules git) | Same dual care when editing habits |
 | Runtime builder plan | `.cursor/plans/*_builder.plan.md` | **No** — you create from template | [`../templates/builder-plan-template.md`](../templates/builder-plan-template.md) + [`../guides/add-builder-profile.md`](../guides/add-builder-profile.md) |
 | Profile row | `specs/profiles.yaml` (in methodology) or your own file | Partial | Intake → add-builder-profile |
@@ -23,16 +23,19 @@ Copy or symlink:
 docs/methodology/Zeya888-builder-queue/
 ```
 
-## 2. Skill (recommended)
+## 2. Skills (recommended)
 
-| Role | Path |
-|------|------|
-| **Runtime** (Cursor) | [`.cursor/skills/builder-session/SKILL.md`](../../../.cursor/skills/builder-session/SKILL.md) |
-| **Portable** (method pack) | [`cursor-skills/builder-session/SKILL.md`](./cursor-skills/builder-session/SKILL.md) |
+| Skill | Job | Runtime | Portable |
+|-------|-----|---------|----------|
+| **builder-session** | Product `builder_project` → Phase 0 / P1–P8 | [`.cursor/skills/builder-session/SKILL.md`](../../../.cursor/skills/builder-session/SKILL.md) | [`cursor-skills/builder-session/SKILL.md`](./cursor-skills/builder-session/SKILL.md) |
+| **zeya888** (method-ops) | Wipe restore, profiles, dual-sync ops, bridges | [`.cursor/skills/zeya888/SKILL.md`](../../../.cursor/skills/zeya888/SKILL.md) | [`cursor-skills/zeya888/SKILL.md`](./cursor-skills/zeya888/SKILL.md) |
+| **zeya888-method-expert** | Method explain / critique / process anomalies / teaching | [`.cursor/skills/zeya888-method-expert/SKILL.md`](../../../.cursor/skills/zeya888-method-expert/SKILL.md) | [`cursor-skills/zeya888-method-expert/SKILL.md`](./cursor-skills/zeya888-method-expert/SKILL.md) |
+| **orchestrator** / **validator** | Product overnight OP / VAL | `.cursor/skills/orchestrator/` · `validator/` | matching under `cursor-skills/` |
 
 **Dual-sync:** любое изменение skill — **оба** файла в одной волне. Restore: `cp` portable → runtime (см. [`cursor-skills/README.md`](./cursor-skills/README.md)).
 
-Triggers: `builder_project`, `pkg-`, build window, `Gateway_builder`, `GPT_builder`, `ID_builder`, `Capybara_builder`.
+**builder-session triggers:** `builder_project`, `pkg-`, build window, `Gateway_builder`, `GPT_builder`, `ID_builder`, `Capybara_builder`.  
+**Method Expert teaching:** [`../prompts/training/01b-method-skills-and-expert.md`](../prompts/training/01b-method-skills-and-expert.md).
 
 ## 3. Rule
 

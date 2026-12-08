@@ -1,5 +1,27 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.94 — 2026-12-08
+
+- Bridge: Method Expert compose into method-ops chat **Zeya888** — Expert bridge section in [`zeya888` skill](./integration/cursor-skills/zeya888/SKILL.md); dual-`@` on restore card `id=zeya888`; dual-load note on Method Expert; thin INDEX / 01b / human-entry §6b
+- REQ: [`analysis/REQ-zeya888-method-expert-bridge-to-method-ops-2026-12-08.md`](./analysis/REQ-zeya888-method-expert-bridge-to-method-ops-2026-12-08.md) implemented; process [`process-zeya888-method-expert-bridge-2026-12-08.md`](./analysis/process-zeya888-method-expert-bridge-2026-12-08.md)
+
+## 1.4.93 — 2026-12-08
+
+- Training: [`prompts/training/01b-method-skills-and-expert.md`](./prompts/training/01b-method-skills-and-expert.md) — Method Expert vs method-ops vs builder-session; wired INDEX / 01→01b→02 / human-entry / learning-path
+- Docs: Method Expert in [`prompts/INDEX.md`](./prompts/INDEX.md), [`integration/cursor-setup.md`](./integration/cursor-setup.md) §2, curriculum/03, self-restore migration, portrait rule SSOT pointers
+
+## 1.4.92 — 2026-12-08
+
+- Skill: **Zeya888 Method Expert** (`.cursor/skills/zeya888-method-expert/` ≡ [`integration/cursor-skills/zeya888-method-expert/`](./integration/cursor-skills/zeya888-method-expert/)); dual-sync README + MANIFEST; Related from method-ops `zeya888`
+- Brief: [`analysis/task-zeya888-method-expert-skill-2026-12-08.md`](./analysis/task-zeya888-method-expert-skill-2026-12-08.md) — create wave shipped; console card / extract deferred
+
+## 1.4.91 — 2026-12-08
+
+- Remediation (audit 1A/2B): `zeya888` `enabled: false` + dropped from workflow-console `BUILDER_PROJECTS` (`zeya888.me` Absent)
+- Dialog-restore: O/V for `arweave`; O for `floou` / `zeya888-brand`; Stage-2 `@extract` only when file Present in extracts root (17 archived refs stripped); wired `amanita-system-v-extract.md`
+- Hygiene: build-windows README for gateway/gpt/spa/identity; GPT thin `backlog-stories/INDEX.md` → epics/bullrun
+- Docs: queueless waiver in [`guides/add-builder-profile.md`](./guides/add-builder-profile.md) + [`specs/profiles-fields.md`](./specs/profiles-fields.md); extract honesty in [`tools/dialog-restore-console.md`](./tools/dialog-restore-console.md)
+
 ## 1.4.90 — 2026-12-08
 
 - Docs: HARD LOCK `$dialogTitle` ↔ card `id` ↔ restore `@extract` path — [`tools/dialog-restore-console.md`](./tools/dialog-restore-console.md) § Extract docking; risks (silent miss / orphan / false Present); sync extract README + [`migration-dialog-restore-extract.md`](./prompts/migration/migration-dialog-restore-extract.md) + root-cross
