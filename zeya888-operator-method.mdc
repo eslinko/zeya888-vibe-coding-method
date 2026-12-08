@@ -16,6 +16,8 @@ alwaysApply: false
 - Атомарные таски: [`docs/methodology/task-standard.md`](../../docs/methodology/task-standard.md)
 - Коммиты: [`docs/methodology/git-commit.md`](../../docs/methodology/git-commit.md)
 - Overnight OP: [`guides/operator-how-to-run-queue.md`](../../docs/methodology/Zeya888-builder-queue/guides/operator-how-to-run-queue.md)
+- **Method Expert** (explain / critique / process anomalies): [`.cursor/skills/zeya888-method-expert/SKILL.md`](../skills/zeya888-method-expert/SKILL.md) · обучение [`prompts/training/01b-method-skills-and-expert.md`](../../docs/methodology/Zeya888-builder-queue/prompts/training/01b-method-skills-and-expert.md)
+- **method-ops** (wipe restore / profiles / dual-sync): [`.cursor/skills/zeya888/SKILL.md`](../skills/zeya888/SKILL.md)
 
 ---
 

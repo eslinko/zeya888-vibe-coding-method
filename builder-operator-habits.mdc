@@ -1,5 +1,5 @@
 ---
-description: Zeya888 Builder Queue operator habits for gateway, GPT UI, identity, spa-app, scripts (tooling), capybara, landing, zeya888, arweave, dogestonia, aibridge, zeya888-brand, threads, floou, alvasar-backend, alvasar-ui, alvasar-gpt, and telegram
+description: Zeya888 Builder Queue operator habits for gateway, GPT UI, identity, spa-app, scripts (tooling), capybara, landing, zeya888, arweave, dogestonia, aibridge, zeya888-brand, threads, floou, alvasar-backend, alvasar-ui, alvasar-gpt, telegram, amanita-bot, amanita-contracts, amanita-scripts, amanita-arweave, connector, and amanita-system
 globs:
   - doge-complaints-gateway/**
   - GPT UI/**
@@ -18,7 +18,7 @@ alwaysApply: false
 
 # Builder operator habits
 
-When the operator names `builder_project` (gateway, gpt, identity, spa, scripts, capybara, landing, zeya888, zeya888-brand, threads, floou, alvasar-backend, alvasar-ui, alvasar-gpt, telegram, arweave, dogestonia, aibridge) or works on Zeya888 Builder Queue / pkg / build window:
+When the operator names `builder_project` (gateway, gpt, identity, spa, scripts, capybara, landing, zeya888, zeya888-brand, threads, floou, alvasar-backend, alvasar-ui, alvasar-gpt, telegram, amanita-bot, amanita-contracts, amanita-scripts, amanita-arweave, connector, amanita-system, arweave, dogestonia, aibridge) or works on Zeya888 Builder Queue / pkg / build window:
 
 1. **Before Build execution:** from workspace root run  
    `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project <key> --verify`  
@@ -111,6 +111,33 @@ When the operator names `builder_project` (gateway, gpt, identity, spa, scripts,
    - перед batch-run: `doge-telegram/docs/tasks/bullrun-launch-index.md` + `telegram-active-package.current.yaml` + `--project telegram --verify`;
    - primary intake: P1.3 `STORY-TELEGRAM-*`; focus `doge-telegram/`; skill `python-pro`; channel only → doge-ai-bridge `/v1/channel/*`;
    - runtime P3/P6 — @attach `.cursor/plans/Telegram_builder.plan.md`; bootstrap t00 — methodology only.
+20e. **Amanita Bot (`builder_project: amanita-bot`)** — [amanita-bot-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/amanita-bot-operator-contract.md):
+   - перед batch-run: `amanita/bot/docs/tasks/bullrun-launch-index.md` + `amanita-bot-active-package.current.yaml` + `--project amanita-bot --verify`;
+   - primary intake: P1.3 `STORY-AMBOT-*`; nested peer `amanita/bot/` (**not** clients.yaml); ≠ flat `scripts`/`arweave`;
+
+20f. **Amanita Contracts (`builder_project: amanita-contracts`)** — [amanita-contracts-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/amanita-contracts-operator-contract.md):
+   - перед batch-run: `amanita/contracts/docs/tasks/bullrun-launch-index.md` + `amanita-contracts-active-package.current.yaml` + `--project amanita-contracts --verify`;
+   - primary intake: P1.3 `STORY-AMCTR-*`; nested peer `amanita/contracts/` (**not** clients.yaml); ≠ flat `scripts`/`arweave`;
+
+20g. **Amanita Scripts (`builder_project: amanita-scripts`)** — [amanita-scripts-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/amanita-scripts-operator-contract.md):
+   - перед batch-run: `amanita/scripts/docs/tasks/bullrun-launch-index.md` + `amanita-scripts-active-package.current.yaml` + `--project amanita-scripts --verify`;
+   - primary intake: P1.3 `STORY-AMSCR-*`; nested peer `amanita/scripts/` (**not** clients.yaml); ≠ flat `scripts`/`arweave`;
+
+20h. **Amanita Arweave (`builder_project: amanita-arweave`)** — [amanita-arweave-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/amanita-arweave-operator-contract.md):
+   - перед batch-run: `amanita/arweave-uploader/docs/tasks/bullrun-launch-index.md` + `amanita-arweave-active-package.current.yaml` + `--project amanita-arweave --verify`;
+   - primary intake: P1.3 `STORY-AMARW-*`; nested peer `amanita/arweave-uploader/` (**not** clients.yaml); ≠ flat `scripts`/`arweave`;
+
+20i. **Connector (`builder_project: connector`)** — [connector-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/connector-operator-contract.md):
+   - перед batch-run: `doge-connector/docs/tasks/bullrun-launch-index.md` + `connector-active-package.current.yaml` + `--project connector --verify`;
+   - primary intake: P1.3 `STORY-CONN-*`; alias `connector` → focus `doge-connector/` (own nested `.git`);
+   - stack: Vite + TypeScript + Vitest + Playwright + viem; skill `typescript-pro`;
+
+20j. **Amanita system (`builder_project: amanita-system`)** — [amanita-system-operator-contract.md](../../docs/methodology/Zeya888-builder-queue/contracts/amanita-system-operator-contract.md):
+   - перед batch-run: `clients/tasks/bullrun-launch-index.md` + `amanita-system-active-package.current.yaml` + `--project amanita-system --verify`;
+   - primary intake: P1.3 `STORY-AMS-*`; focus `clients/` (WP/Woo LLM kit); `tasks_dir` = `clients/tasks`;
+   - ≠ blockchain `amanita-bot`/`contracts`/`scripts`/`arweave`; **Alvasar OOS**; no live MCP/SSH mutate without OP yes; L100 system-only commits;
+   - stack: skill `wordpress-pro` (fallback `python-pro`); test `cd clients && python3 -I -B templates/tools/system-check.py`;
+
 21. **Fixed builder plans (`*_builder.plan.md`):** execution — @attach в **текущем** project-чате + [workflow.md](../../docs/methodology/Zeya888-builder-queue/core/workflow.md) §P3/P6; **не** нажимать Build / Execute plan на файле плана ([fixed-builder-plan-execution.md](../../docs/methodology/Zeya888-builder-queue/guides/fixed-builder-plan-execution.md)). Ephemeral P1/P5 plans — Plan mode только в том project-чате, где идёт волна.
 22. **Lightweight follow-up (post-Done, no new STORY):** [lightweight-followup.md](../../docs/methodology/Zeya888-builder-queue/guides/lightweight-followup.md) — сначала VAL triage ([lightweight-followup-triage.md](../../docs/methodology/Zeya888-builder-queue/prompts/operator/lightweight-followup-triage.md)); hard HIT → ESCALATE to BQ; PASS → author dual plans ([lightweight-followup-author.md](../../docs/methodology/Zeya888-builder-queue/prompts/operator/lightweight-followup-author.md)) → BLD implement → VAL validate; не подменять P4.
 23. **Markstack (residual → L1→L1.5→L2 before Apply):** [markstack.md](../../docs/methodology/Zeya888-builder-queue/guides/markstack.md) — live UI marks / screens+comments → Interview → L1 FR/AC → L1.5 arch → L2 Apply atoms; prompt [markstack-intake.md](../../docs/methodology/Zeya888-builder-queue/prompts/architect/markstack-intake.md); не путать с P0–P8 и не с п.22.
