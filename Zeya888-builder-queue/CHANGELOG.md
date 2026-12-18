@@ -1,5 +1,9 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.100 — 2026-12-18
+
+- Validator prompt: remote-VAL bootstrap via **git** (`DOGE-Complaints/doge-pay@dev` + kit ZIP attach); no laptop path SSOT ([`inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md))
+
 ## 1.4.99 — 2026-12-18
 
 - Validator: [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) — kit ZIP vs project docs purity + full nuance loss matrix (crypto/web3/UX/admin/settlement)

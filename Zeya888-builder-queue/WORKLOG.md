@@ -4,6 +4,7 @@ Append-only. One row per method change.
 
 | UTC | Change | Refs |
 |-----|--------|------|
+| 2026-12-18T12:27:00Z | Validator prompt: git remotes for remote VAL (doge-pay@dev + kit ZIP) | [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) · VERSION 1.4.100 |
 | 2026-12-18T12:17:40Z | Validator handoff prompt: inbound kit ZIP ↔ project docs transfer audit | [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) · VERSION 1.4.99 |
 | 2026-12-18T11:58:18Z | Inbound kit → doge-pay docs/REQ canon + method prompt + dialog-restore spotlight | etalon [`doge-pay/docs/`](../../doge-pay/docs/) · prompt [`prompts/architect/inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md) · VERSION 1.4.98 |
 | 2026-12-18T10:51:37Z | Profile bootstrap `doge-pay` (WP plugin PHP; empty remote clone; pkg-000000 t00; verify ok 1 paths) | intake [`specs/profile-intakes/done/doge-pay.yaml`](./specs/profile-intakes/done/doge-pay.yaml) · contract [`contracts/doge-pay-operator-contract.md`](./contracts/doge-pay-operator-contract.md) · VERSION 1.4.97 |

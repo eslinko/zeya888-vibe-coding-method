@@ -5,63 +5,97 @@
 **Не заменяет:** [`migration-role-bootstrap.md`](../migration/migration-role-bootstrap.md) · product P4 audit  
 **Метод:** [`.cursor/rules/analysis.mdc`](../../../../../.cursor/rules/analysis.mdc) · validator skill role-lock
 
-**Когда:** после materialize канона `{focus}/docs/` из толстого kit; **до** approve STORY / P1.3 / PHP scaffold. Нужна независимая проверка, что **ни одна существенная деталь kit не потеряна**.
+**Когда:** после materialize канона в git; **до** approve STORY / P1.3 / PHP scaffold. Нужна независимая проверка, что **ни одна существенная деталь kit не потеряна**.
 
-**Входы оператора (обязательны):**
-
-| Поле | Значение |
-|------|----------|
-| `$builderProject=` | напр. `doge-pay` |
-| `$focusFolder=` | напр. `doge-pay` |
-| `$kitZip=` | ZIP оригинала kit (attach / path). Эталон: `DOGEstonia-Pay-Development-Kit-v1.0.zip` |
-| `$projectDocsRoot=` | напр. `doge-pay/docs/` |
-| `$coverageMatrix=` | path coverage matrix (если Present) |
-
-Валидатор **распаковывает / читает ZIP как SSOT нюансов**. Канон в проекте — объект проверки, не замена ZIP.
+**Среда валидатора:** часто **другой агент / другая машина без доступа к локальному workspace OP**. Поэтому канон проекта и (при необходимости) текст этого промпта берутся из **git remote**, а оригинал kit — из **ZIP**, который OP прикладывает к чату. Не полагаться на пути `/Users/…/DOGEstonia` как на SSOT.
 
 ---
 
-## Copy-paste
+## Git remotes (etalon doge-pay — заполнять / сверять)
+
+| Артефакт | Remote | Branch | Tip (wave) | Что клонировать |
+|----------|--------|--------|------------|-----------------|
+| **Project canon (объект аудита)** | https://github.com/DOGE-Complaints/doge-pay.git | `dev` | `75e7967` (docs canon) | весь репо; корень аудита = `docs/` |
+| **Method prompt (этот файл)** | https://github.com/eslinko/zeya888-vibe-coding-method.git *(redirect с cursor-rules)* | `dev` | method `1.4.99+` | опц.; path `Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md` |
+| **Kit SSOT (нюансы)** | — | — | — | **только ZIP от OP** (не в product git) |
+
+Browse (без clone):  
+- Project tree: https://github.com/DOGE-Complaints/doge-pay/tree/dev/docs  
+- Coverage matrix: https://github.com/DOGE-Complaints/doge-pay/blob/dev/docs/analysis/2026-12-18-kit-coverage-matrix.md  
+- Requirements INDEX: https://github.com/DOGE-Complaints/doge-pay/blob/dev/docs/requirements/INDEX.md
+
+**Входы оператора:**
+
+| Поле | Значение |
+|------|----------|
+| `$gitProjectUrl=` | default `https://github.com/DOGE-Complaints/doge-pay.git` |
+| `$gitProjectBranch=` | default `dev` |
+| `$gitProjectCommit=` | опц. pin (etalon `75e7967`); иначе tip of branch |
+| `$kitZip=` | **обязателен:** attach ZIP оригинала kit (etalon filename `DOGEstonia-Pay-Development-Kit-v1.0.zip`) |
+| `$builderProject=` | default `doge-pay` |
+| `$projectDocsRoot=` | relative after clone: `docs/` (не путь OP laptop) |
+| `$coverageMatrix=` | after clone: `docs/analysis/2026-12-18-kit-coverage-matrix.md` (если Present) |
+| `$gitMethodUrl=` | опц. `https://github.com/eslinko/zeya888-vibe-coding-method.git` |
+| `$gitMethodBranch=` | опц. `dev` |
+
+Валидатор **распаковывает ZIP как SSOT нюансов**. Канон в **cloned git `docs/`** — объект проверки, не замена ZIP.
+
+---
+
+## Copy-paste (remote VAL — без локального monorepo OP)
 
 ```text
 @.cursor/skills/validator/SKILL.md
 @.cursor/rules/analysis.mdc
-@docs/methodology/Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md
-$builderProject=
-$focusFolder=
-$kitZip=
-$projectDocsRoot=
-$coverageMatrix=
+(опц. после clone method) @Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md
 
-workspace_root: /Users/eslinko/Development/DOGEstonia
+$gitProjectUrl=https://github.com/DOGE-Complaints/doge-pay.git
+$gitProjectBranch=dev
+$gitProjectCommit=75e7967
+$kitZip=   # ATTACH: DOGEstonia-Pay-Development-Kit-v1.0.zip (обязателен)
+$builderProject=doge-pay
+$projectDocsRoot=docs/
+$coverageMatrix=docs/analysis/2026-12-18-kit-coverage-matrix.md
 
-Validator — INBOUND KIT TRANSFER AUDIT (read-only).
-builder_project: $builderProject · focus: $focusFolder
-Kit SSOT (ZIP): @$kitZip
-Project canon under audit: @$projectDocsRoot
-Coverage (if Present): @$coverageMatrix
+Validator — INBOUND KIT TRANSFER AUDIT (read-only, remote environment).
+builder_project: $builderProject
 
-MODE: analysis.mdc + validator. Claims with paths. Soft≠Live. name ≠ create.
-Do NOT: edit kit ZIP contents; rewrite project docs «to look better»; invent missing nuances;
+## Bootstrap from git (обязательно — нет доступа к диску OP)
+1. Clone project canon:
+   git clone --branch $gitProjectBranch $gitProjectUrl doge-pay-audit
+   cd doge-pay-audit
+   if $gitProjectCommit set: git checkout $gitProjectCommit
+2. Record: remote URL, branch, `git rev-parse HEAD`, `git log -1 --oneline`.
+3. Project docs root = ./$projectDocsRoot (etalon ./docs/).
+4. Unpack OP-attached $kitZip into a sibling dir (e.g. ./_kit_zip/). Do NOT treat missing local docs/inbound as FAIL if ZIP Present.
+5. Optional: clone $gitMethodUrl @$gitMethodBranch only to load this prompt text; audit object remains doge-pay docs/.
+
+Kit SSOT: unpacked ZIP.
+Project canon under audit: cloned $projectDocsRoot.
+Coverage (if Present): $coverageMatrix in clone.
+
+MODE: analysis.mdc + validator. Claims with paths in the clone / ZIP.
+Do NOT: edit kit ZIP or push to remotes; rewrite project docs «to look better»; invent missing nuances;
       mark PASS if any material kit detail is Absent/weak without Residual row;
       approve STORY/pkg/PHP; commit/push.
 
 ## 0 — Unpack & inventory
 1. List every file in ZIP (requirements/, ux/, delivery/, reference/, assets/, README, AGENTS, SHA256SUMS).
-2. List every file under $projectDocsRoot (requirements, delivery, ux, reference, architecture, analysis, tasks pointers).
-3. Confirm inbound-on-disk path (if also Present under docs/inbound…) matches ZIP substance (hash/spot-check); report drift if any.
+2. List every file under cloned $projectDocsRoot (requirements, delivery, ux, reference, architecture, analysis, tasks).
+3. Spot-check: PROVENANCE / Related links may point at monorepo inbound paths — in remote VAL treat those as **pointer intent**; verify substance against ZIP, not against Absent laptop paths. Report WARN if project text assumes inbound-on-disk without restating nuance.
 
 ## 1 — Architecture of transfer (purity)
 Check and score PASS/FAIL/WARN:
-- Inbound / ZIP treated as read-only anti-drift (PROVENANCE / pointers).
-- Working SSOT is project docs (not dual silent SSOT).
-- Binary policy: PNG/zip/webp — pointer vs copy; no unexplained orphans.
+- ZIP / inbound treated as read-only anti-drift (PROVENANCE / pointers).
+- Working SSOT is project docs in git (not dual silent SSOT).
+- Binary policy: PNG/zip/webp — pointer vs copy; no unexplained orphans in git tree.
 - Layering: REQ ≠ story ≠ task README ≠ plugin code; proposal-only backlog if high invent-risk.
 - REQ doc vs Program Soft honesty; plugin Absent → Verified as-is says Absent.
 - Order of execution: roadmap/PAY depends (or kit equivalent), not Finder order alone.
+- Early push intent: canon must be fully auditable from $gitProjectUrl@$gitProjectBranch alone (+ ZIP).
 
 ## 2 — Full semantic + nuance matching (no lost detail)
-Build a **loss matrix**: every material unit from ZIP → project locus → Present | Partial | Absent | Distorted.
+Build a **loss matrix**: every material unit from ZIP → project locus (path in clone) → Present | Partial | Absent | Distorted.
 
 ### 2.1 Product / FR
 Vision, actors, P-01…P-13 (or kit FR table), happy path, scope exclusions (bridges/custody/keys).
@@ -85,7 +119,7 @@ Boundaries, entities (route_config, intent, quote, evidence, claim, journal, out
 - Secrets: server-side only; redact logs/diagnostics/exports.
 
 ### 2.5 Frontend payment process + UX
-Customer checkout specs/states/artboards; no preselection; brand/logo/mascot rules; mobile/dark/a11y; exception paths (cancel, wrong network, expiry, outage). Project may pointer-to-ZIP for PNG — **text nuances from md specs must still appear in REQ/ux INDEX or explicit Residual**.
+Customer checkout specs/states/artboards; no preselection; brand/logo/mascot rules; mobile/dark/a11y; exception paths (cancel, wrong network, expiry, outage). Project may pointer-to-inbound for PNG — **text nuances from md specs must still appear in REQ/ux INDEX or explicit Residual** (ZIP has the md/PNG).
 
 ### 2.6 Merchant / plugin settings
 Onboarding steps; route fields; Test vs Save vs Enable; sandbox/live; address change vs existing intents; journal/diagnostics; capabilities; refunds not automated; LOVE draft disabled.
@@ -100,13 +134,14 @@ Threat table (SSRF, IDOR, CSRF, supply chain, …); Q01–Q25 ownership; release
 PAY-01…13 (or kit roadmap) each owned; milestones M0–M4 / LOVE BLOCKED.
 
 ## 3 — Scoring rules
-- **PASS:** all material units Present or intentional Residual with OP-visible path; no Distorted money/web3/settlement facts.
-- **FAIL:** any Absent/Distorted in §2.3–2.7 or FR P-0* without Residual; dual SSOT; false Done/Soft.
-- **WARN:** thin paraphrase that drops operational nuance (list each); pointer-only UX when md detail not restated.
+- **PASS:** all material units Present or intentional Residual with OP-visible path in clone; no Distorted money/web3/settlement facts; git identity recorded.
+- **FAIL:** any Absent/Distorted in §2.3–2.7 or FR P-0* without Residual; dual SSOT; false Done/Soft; cannot clone / wrong branch without OP note.
+- **WARN:** thin paraphrase that drops operational nuance (list each); pointer-only UX when md detail not restated; broken monorepo-only links that still have ZIP coverage.
 
-## 4 — Report (write under {focus}/docs/analysis/ only if OP says «запиши отчёт»; else chat)
-Filename suggestion: `YYYY-MM-DD-inbound-kit-transfer-validation.md`
-Sections: Inventory · Purity · Loss matrix (table) · Domain deep-dives (crypto/UX/admin/settlement) · Verdict PASS|FAIL|WARN · Required remediations (ordered) · Explicit non-goals (no PHP invent).
+## 4 — Report
+Prefer chat report to OP (remote VAL may lack write access to product remote).
+If OP says «запиши отчёт» and write access exists: `docs/analysis/YYYY-MM-DD-inbound-kit-transfer-validation.md` on a local clone only — **do not push** unless OP orders.
+Sections: Git identity (URL/branch/SHA) · Inventory · Purity · Loss matrix · Domain deep-dives (crypto/UX/admin/settlement) · Verdict PASS|FAIL|WARN · Required remediations (ordered) · Explicit non-goals (no PHP invent).
 
 STOP after report. Do not remediate unless OP orders a fix wave.
 ```
@@ -115,6 +150,7 @@ STOP after report. Do not remediate unless OP orders a fix wave.
 
 ## Примечания
 
-- Worked attach: kit ZIP beside inbound folder or OP-provided upload; project `doge-pay/docs/`.
-- Pair with high-invent-risk: STORY proposal validation is **out of scope** unless OP extends `$scope=stories`.
-- Dialog-restore: prefer Work catalog card after rebuild; Init O/V not required for this audit.
+- **Зачем ранний push:** remote VAL клонирует `doge-pay@dev`; без git URL в промпте аудит в чужой среде невозможен.
+- Kit ZIP **не** лежит в product remote — OP всегда аттачит ZIP (локальный эталон: `docs/inbound for requirements/DOGEstonia-Pay-Development-Kit-v1.0.zip`).
+- Pair with high-invent-risk: STORY proposal validation **out of scope** unless OP extends `$scope=stories`.
+- Dialog-restore: Work catalog `validator/` after rebuild.
