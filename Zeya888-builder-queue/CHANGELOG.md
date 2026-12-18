@@ -1,5 +1,9 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.103 — 2026-12-18
+
+- Dialog-restore Work: demote **Inbound Development Kit** from top spotlight → standard `prompts/architect/` catalog card (+ Frequent snip); spotlights remain Markstack + High invent-risk only
+
 ## 1.4.102 — 2026-12-18
 
 - Closed etalon: doge-pay inbound kit transfer VAL PASS @`6d005a9` — retro + prompt bake-in
