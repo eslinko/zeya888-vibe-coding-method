@@ -1,5 +1,12 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.102 — 2026-12-18
+
+- Closed etalon: doge-pay inbound kit transfer VAL PASS @`6d005a9` — retro + prompt bake-in
+- Architect inbound kit: AGENTS→IMPLEMENTATION-CONTRACT, semantic matrix statuses, remote VAL before STORY ([`inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md))
+- Validator pin tip `6d005a9`; AGENTS contract as material unit ([`inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md))
+- Dialog-restore Work spotlight: VAL link + closed retro; Frequent snip + catalog rebuild
+
 ## 1.4.101 — 2026-12-18
 
 - Inbound kit transfer: **Semantic Fidelity Gate** — canonization may restructure but must not shrink material AC; V5 = Present/Partial/Absent/Distorted/Residual (not `named`)

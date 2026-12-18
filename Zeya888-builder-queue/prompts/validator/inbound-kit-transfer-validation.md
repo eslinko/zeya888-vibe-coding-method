@@ -15,8 +15,8 @@
 
 | Артефакт | Remote | Branch | Tip (wave) | Что клонировать |
 |----------|--------|--------|------------|-----------------|
-| **Project canon (объект аудита)** | https://github.com/DOGE-Complaints/doge-pay.git | `dev` | `e4bd1f2` (semantic fidelity remediation 2026-12-18) | весь репо; корень аудита = `docs/` |
-| **Method prompt (этот файл)** | https://github.com/eslinko/zeya888-vibe-coding-method.git *(redirect с cursor-rules)* | `dev` | method `1.4.101+` | опц.; path `Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md` |
+| **Project canon (объект аудита)** | https://github.com/DOGE-Complaints/doge-pay.git | `dev` | `6d005a9` (VAL PASS closed cycle 2026-12-18) | весь репо; корень аудита = `docs/` |
+| **Method prompt (этот файл)** | https://github.com/eslinko/zeya888-vibe-coding-method.git *(redirect с cursor-rules)* | `dev` | method `1.4.102+` | опц.; path `Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md` |
 | **Kit SSOT (нюансы)** | — | — | — | **только ZIP от OP** (не в product git) |
 
 Browse (без clone):  
@@ -51,7 +51,7 @@ Browse (без clone):
 
 $gitProjectUrl=https://github.com/DOGE-Complaints/doge-pay.git
 $gitProjectBranch=dev
-$gitProjectCommit=e4bd1f2c17054af9b866e50d43f395bd049ced6e
+$gitProjectCommit=6d005a9eb9562691dc65ef35250c181af0639680
 $kitZip=   # ATTACH: DOGEstonia-Pay-Development-Kit-v1.0.zip (обязателен)
 $builderProject=doge-pay
 $projectDocsRoot=docs/
@@ -59,6 +59,7 @@ $coverageMatrix=docs/analysis/2026-12-18-kit-coverage-matrix.md
 
 Validator — INBOUND KIT TRANSFER AUDIT (read-only, remote environment).
 Semantic Fidelity Gate: PASS only if material kit units are Present in cloned docs (or intentional Residual).
+Include kit AGENTS.md → project IMPLEMENTATION-CONTRACT (or equivalent) as material unit.
 Status `named` / file existence alone = FAIL for V5 / completeness.
 builder_project: $builderProject
 

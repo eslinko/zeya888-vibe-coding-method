@@ -32,7 +32,7 @@
 | [`architect/ux-package-bootstrap-universal.md`](./architect/ux-package-bootstrap-universal.md) | UX dialog: `UX-PROMPTS.md` (post ADMIN-01) → ZIP пар артборд+спека; затем ADMIN-02 |
 | [`architect/req-to-frontend-mixed-package.md`](./architect/req-to-frontend-mixed-package.md) | FE mixed REQ → classify ui_first/tech_first; ADMIN projected + STORY in one NEW pkg |
 | [`architect/markstack-intake.md`](./architect/markstack-intake.md) | Residual / screens → Markstack L1→L1.5→L2 story intake (pre-Apply); guide [`../guides/markstack.md`](../guides/markstack.md) |
-| [`architect/inbound-development-kit-to-project-docs.md`](./architect/inbound-development-kit-to-project-docs.md) | Толстый inbound Development Kit → `{focus}/docs` + REQ + delivery + dashboard; inbound read-only; STORY via high-invent-risk proposal |
+| [`architect/inbound-development-kit-to-project-docs.md`](./architect/inbound-development-kit-to-project-docs.md) | Толстый inbound Development Kit → `{focus}/docs` (full AC + AGENTS contract + UX text); Semantic Fidelity; remote VAL before STORY |
 
 **Method skills (Cursor):**  
 - **method-ops** — `.cursor/skills/zeya888/` — wipe restore / profiles / dual-sync / bridges (dialog **Zeya888**; not product `builder-session`). Console card **Zeya888** dual-`@` ops **+** Method Expert (compose bridge). Console UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) — surface **Инициализация** / **Рабочие промпты**.  
@@ -56,7 +56,7 @@
 
 | Prompt | Назначение |
 |--------|------------|
-| [`validator/inbound-kit-transfer-validation.md`](./validator/inbound-kit-transfer-validation.md) | VAL: ZIP kit vs `{focus}/docs` — purity + full nuance matching (crypto/UX/admin/settlement); loss matrix; no remediate |
+| [`validator/inbound-kit-transfer-validation.md`](./validator/inbound-kit-transfer-validation.md) | VAL: ZIP kit vs `{focus}/docs` — Semantic Fidelity Gate + AGENTS contract; etalon tip `6d005a9`; no remediate |
 
 ## migration/
 

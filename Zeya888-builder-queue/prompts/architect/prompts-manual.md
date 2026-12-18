@@ -11,14 +11,19 @@
 ## Inbound Development Kit → project docs
 
 **Когда:** в `docs/inbound for requirements/` лежит полный kit; нужен канон в `{focus}/docs/` без invent code/STORY.  
-**Параметры:** `$builderProject` · `$focusFolder` · `$inboundKit`.
+**Параметры:** `$builderProject` · `$focusFolder` · `$inboundKit`.  
+**После materialize:** remote VAL (`prompts/validator/inbound-kit-transfer-validation.md` + kit ZIP) до STORY/P1.3.
 
 ```text
 Inbound Kit → project docs:
 @$inboundKit read-only · $builderProject · $focusFolder
-phases: lock → tree/U2 → coverage → волны A/B/C → drift §V → (later) proposal
+phases: lock → tree/U2 → coverage (Present≠named) → волны A/B/C
+  A includes AGENTS→IMPLEMENTATION-CONTRACT + wire pipeline
+  full AC bodies · UX text in-repo · QA «no real payments in test»
+→ drift §V semantic → push → independent VAL → (later) proposal
 no PHP invent · Soft≠Live · STORY only after high-invent-risk approve
 full: @docs/methodology/Zeya888-builder-queue/prompts/architect/inbound-development-kit-to-project-docs.md
+VAL: @docs/methodology/Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md
 ```
 
 ---

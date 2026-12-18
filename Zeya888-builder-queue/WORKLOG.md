@@ -4,6 +4,7 @@ Append-only. One row per method change.
 
 | UTC | Change | Refs |
 |-----|--------|------|
+| 2026-12-18T13:35:20Z | Close inbound-kit etalon after VAL PASS @6d005a9: retro + prompt/console bake-in | retro doge-pay · VERSION 1.4.102 · dialog-restore spotlight+catalog |
 | 2026-12-18T13:14:18Z | Semantic Fidelity Gate for inbound kit transfer; doge-pay remediation FIX-01…09 etalon | architect+validator inbound prompts · VERSION 1.4.101 · doge-pay docs restore |
 | 2026-12-18T12:26:49Z | Validator prompt: git remotes for remote VAL (doge-pay@dev + kit ZIP) | [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) · VERSION 1.4.100 |
 | 2026-12-18T12:17:40Z | Validator handoff prompt: inbound kit ZIP ↔ project docs transfer audit | [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) · VERSION 1.4.99 |
