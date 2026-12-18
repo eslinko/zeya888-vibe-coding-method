@@ -1,5 +1,12 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.101 — 2026-12-18
+
+- Inbound kit transfer: **Semantic Fidelity Gate** — canonization may restructure but must not shrink material AC; V5 = Present/Partial/Absent/Distorted/Residual (not `named`)
+- Architect: [`prompts/architect/inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md)
+- Validator: [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) — forbid PASS on path existence alone; pin post-remediation SHA
+- Etalon remediation: doge-pay docs FIX-01…09 (VAL FAIL after `75e7967`)
+
 ## 1.4.100 — 2026-12-18
 
 - Validator prompt: remote-VAL bootstrap via **git** (`DOGE-Complaints/doge-pay@dev` + kit ZIP attach); no laptop path SSOT ([`inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md))

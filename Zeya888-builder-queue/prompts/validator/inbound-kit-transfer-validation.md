@@ -15,8 +15,8 @@
 
 | Артефакт | Remote | Branch | Tip (wave) | Что клонировать |
 |----------|--------|--------|------------|-----------------|
-| **Project canon (объект аудита)** | https://github.com/DOGE-Complaints/doge-pay.git | `dev` | `75e7967` (docs canon) | весь репо; корень аудита = `docs/` |
-| **Method prompt (этот файл)** | https://github.com/eslinko/zeya888-vibe-coding-method.git *(redirect с cursor-rules)* | `dev` | method `1.4.99+` | опц.; path `Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md` |
+| **Project canon (объект аудита)** | https://github.com/DOGE-Complaints/doge-pay.git | `dev` | `e4bd1f2` (semantic fidelity remediation 2026-12-18) | весь репо; корень аудита = `docs/` |
+| **Method prompt (этот файл)** | https://github.com/eslinko/zeya888-vibe-coding-method.git *(redirect с cursor-rules)* | `dev` | method `1.4.101+` | опц.; path `Zeya888-builder-queue/prompts/validator/inbound-kit-transfer-validation.md` |
 | **Kit SSOT (нюансы)** | — | — | — | **только ZIP от OP** (не в product git) |
 
 Browse (без clone):  
@@ -30,7 +30,7 @@ Browse (без clone):
 |------|----------|
 | `$gitProjectUrl=` | default `https://github.com/DOGE-Complaints/doge-pay.git` |
 | `$gitProjectBranch=` | default `dev` |
-| `$gitProjectCommit=` | опц. pin (etalon `75e7967`); иначе tip of branch |
+| `$gitProjectCommit=` | **обязателен для re-VAL после remediation** — pin exact SHA (не полагаться на «latest tip» без записи) |
 | `$kitZip=` | **обязателен:** attach ZIP оригинала kit (etalon filename `DOGEstonia-Pay-Development-Kit-v1.0.zip`) |
 | `$builderProject=` | default `doge-pay` |
 | `$projectDocsRoot=` | relative after clone: `docs/` (не путь OP laptop) |
@@ -51,13 +51,15 @@ Browse (без clone):
 
 $gitProjectUrl=https://github.com/DOGE-Complaints/doge-pay.git
 $gitProjectBranch=dev
-$gitProjectCommit=75e7967
+$gitProjectCommit=e4bd1f2c17054af9b866e50d43f395bd049ced6e
 $kitZip=   # ATTACH: DOGEstonia-Pay-Development-Kit-v1.0.zip (обязателен)
 $builderProject=doge-pay
 $projectDocsRoot=docs/
 $coverageMatrix=docs/analysis/2026-12-18-kit-coverage-matrix.md
 
 Validator — INBOUND KIT TRANSFER AUDIT (read-only, remote environment).
+Semantic Fidelity Gate: PASS only if material kit units are Present in cloned docs (or intentional Residual).
+Status `named` / file existence alone = FAIL for V5 / completeness.
 builder_project: $builderProject
 
 ## Bootstrap from git (обязательно — нет доступа к диску OP)
@@ -74,7 +76,7 @@ Kit SSOT: unpacked ZIP.
 Project canon under audit: cloned $projectDocsRoot.
 Coverage (if Present): $coverageMatrix in clone.
 
-MODE: analysis.mdc + validator. Claims with paths in the clone / ZIP.
+MODE: validator. Claims with paths in the clone / ZIP.
 Do NOT: edit kit ZIP or push to remotes; rewrite project docs «to look better»; invent missing nuances;
       mark PASS if any material kit detail is Absent/weak without Residual row;
       approve STORY/pkg/PHP; commit/push.
@@ -133,10 +135,10 @@ Threat table (SSRF, IDOR, CSRF, supply chain, …); Q01–Q25 ownership; release
 ### 2.9 Delivery order
 PAY-01…13 (or kit roadmap) each owned; milestones M0–M4 / LOVE BLOCKED.
 
-## 3 — Scoring rules
-- **PASS:** all material units Present or intentional Residual with OP-visible path in clone; no Distorted money/web3/settlement facts; git identity recorded.
-- **FAIL:** any Absent/Distorted in §2.3–2.7 or FR P-0* without Residual; dual SSOT; false Done/Soft; cannot clone / wrong branch without OP note.
-- **WARN:** thin paraphrase that drops operational nuance (list each); pointer-only UX when md detail not restated; broken monorepo-only links that still have ZIP coverage.
+## 3 — Scoring rules (Semantic Fidelity Gate)
+- **PASS:** all material units Present or intentional Residual with OP-visible path in clone; no Distorted money/web3/settlement facts; git identity recorded; coverage matrix (if Present) uses Present/Partial/Absent/Distorted/Residual — **not** `named` as completeness.
+- **FAIL:** any Absent/Distorted in §2.3–2.7 or FR P-0* without Residual; dual SSOT; false Done/Soft; cannot clone / wrong branch without OP note; **or** project claims completeness from path coverage / `named` alone.
+- **WARN:** thin paraphrase that drops operational nuance (list each); pointer-only UX **text** when md detail not in clone; broken monorepo-only links that still have ZIP coverage. PNG/ZIP pointer Residual is OK when text specs are Present in clone.
 
 ## 4 — Report
 Prefer chat report to OP (remote VAL may lack write access to product remote).

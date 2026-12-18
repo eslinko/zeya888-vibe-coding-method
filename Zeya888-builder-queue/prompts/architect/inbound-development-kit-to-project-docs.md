@@ -58,14 +58,19 @@ REQ granularity: prefer 1:1 kit requirements/* + delivery SSOT for roadmap (hybr
 STOP for OP.
 
 ## Phase 3 — Waves (materialize only after «запиши» / «волна N»)
-A) docs tree + PROVENANCE + delivery/ux/reference INDEX pointers; inbound untouched.
-B) Canonical REQs under {focus}/docs/requirements/ (Purpose, Locked, Verified as-is, AC, Related, name≠create) + INDEX with REQ doc vs Program Soft honesty.
+A) docs tree + PROVENANCE + delivery/ux/reference INDEX; inbound untouched.
+B) Canonical REQs under {focus}/docs/requirements/ (Purpose, Locked, Verified as-is, **full** AC bodies from kit, Related, name≠create) + INDEX with REQ doc vs Program Soft honesty.
 C) Thin architecture if needed; mvp-dashboard + bullrun/backlog INDEX sync; high-invent-risk **proposal** only (no STORY files).
-4) Drift audit §V checklist → PASS/FAIL.
+4) Drift audit §V checklist → PASS/FAIL — **V5 = semantic coverage**, not path existence.
 5) Retro → this prompt refinements if needed → dialog-restore Work card/catalog.
 
+## Semantic fidelity (non-negotiable)
+Canonization may change structure (reorg, dedupe, layer split, binary pointers). It must **not** reduce semantic completeness of material requirements without an explicit intentional Residual row visible to OP.
+Forbidden without OP Residual: summarizing away acceptance criteria; shrinking security/ops constraints; dropping exception states; entity name-lists instead of field/constraint tables; Q-id ranges instead of scenarios; declaring transfer complete because target files exist (`named` ≠ Present).
+Allowed: restructuring; terminology normalize; binary pointer-to-inbound; intentional Residual for plugin code Absent.
+
 ## Drift vulnerabilities (check each wave)
-V1 scope inflation · V2 plan-over-ask · V3 inbound mutation · V4 dual SSOT · V5 coverage hole ·
+V1 scope inflation · V2 plan-over-ask · V3 inbound mutation · V4 dual SSOT · V5 **semantic** coverage hole (Present/Partial/Absent/Distorted/Residual — not `named`) ·
 V6 order drift · V7 Soft≠Live · V8 invent facts · V9 layer smash · V10 method ghost ·
 V11 console extract honesty · V12 nested git.
 
