@@ -68,8 +68,8 @@ flowchart TB
 | [`prompts/architect/ux-package-bootstrap-universal.md`](./prompts/architect/ux-package-bootstrap-universal.md) | UX dialog: `UX-PROMPTS.md` → ZIP артборд+companion `.md` (post ADMIN-01 / pre ADMIN-02) |
 | [`prompts/architect/req-to-frontend-mixed-package.md`](./prompts/architect/req-to-frontend-mixed-package.md) | Post-REQ: FE mixed → classify ui_first/tech_first; ADMIN projected + STORY (plan → materialize) |
 | [`prompts/architect/markstack-intake.md`](./prompts/architect/markstack-intake.md) | Residual → Markstack L1→L1.5→L2 story intake (pre-Apply) |
-| [`prompts/architect/inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md) | Inbound Development Kit → `{focus}/docs` + REQ + dashboard; inbound read-only |
-| [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) | VAL audit: kit ZIP vs project docs — purity + nuance loss matrix (crypto/web3/UX/settlement) |
+| [`prompts/architect/inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md) | Inbound Development Kit → `{focus}/docs` (full AC + AGENTS contract); Semantic Fidelity; VAL before STORY |
+| [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) | VAL: kit ZIP vs project docs — Semantic Fidelity Gate; etalon doge-pay@6d005a9 |
 | [`prompts/operator/operator-root-start.md`](./prompts/operator/operator-root-start.md) | Root OP bootstrap: project only → session bind |
 | [`prompts/operator/operator-root-wave.md`](./prompts/operator/operator-root-wave.md) | Root OP: stories → wave plan + handoff packets (BLD/VAL) |
 | [`prompts/operator/operator-root-subagent-run.md`](./prompts/operator/operator-root-subagent-run.md) | Root OP Phase B: profile + queueSpec → OP-*.plan.md + two subagents overnight |
