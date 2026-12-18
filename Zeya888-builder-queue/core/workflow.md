@@ -34,7 +34,7 @@
 | `$executionSkillPrimary`  | `execution_skill_primary` в profiles (напр. `python-pro`, `react-expert`)                                                                                                                                         |
 | `$executionSkillPath`     | `execution_skill_path` в profiles — путь к execution SKILL.md                                                                                                                                                     |
 | `$executionSkillDeclared` | строка для task README: `Skill declared: $executionSkillPrimary` (или fallback из profile / README таска)                                                                                                         |
-| `$p13Appendix`            | operator contract §6/§7 P1.3 (`spa` / `identity` / `scripts` / `capybara` / `landing` / `zeya888` / `arweave` / `dogestonia` / `aibridge` / `zeya888-brand` / `threads` / `floou` / `alvasar-backend` / `alvasar-ui` / `alvasar-gpt` / `telegram` / `amanita-bot` / `amanita-contracts` / `amanita-scripts` / `amanita-arweave` / `connector` / `amanita-system`) — epic naming, materialize rules                                                                                         |
+| `$p13Appendix`            | operator contract §6/§7 P1.3 (`spa` / `identity` / `scripts` / `capybara` / `landing` / `zeya888` / `arweave` / `dogestonia` / `aibridge` / `zeya888-brand` / `threads` / `floou` / `alvasar-backend` / `alvasar-ui` / `alvasar-gpt` / `telegram` / `amanita-bot` / `amanita-contracts` / `amanita-scripts` / `amanita-arweave` / `connector` / `amanita-system` / `doge-pay`) — epic naming, materialize rules                                                                                         |
 | `$scope`                  | display-label scope of work для dashboard (напр. `MVP`); вход оператора в [`build-scope-dashboard-prompt.md`](../workflow/build-scope-dashboard-prompt.md)                                                       |
 | `$scopeId`                | lowercase slug от `$scope` (`MVP` → `mvp`) — имя файла snapshot                                                                                                                                                   |
 | `$dashboardFile`          | `{focus_folder}/docs/tasks/{project}-{scopeId}-dashboard.md` (всегда `docs/tasks/`, не `analysis/tasks`)                                                                                                          |
@@ -320,6 +320,17 @@
 | Окно flat       | `--write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`)                      |
 | Pipeline        | `clients/tasks/amanita-system-story-execution-pipeline.md`                                      |
 | Layout          | kit repo `clients/` (own nested `.git`); tasks_dir override (no `clients/docs/`)                                              |
+
+
+|                 | `doge-pay` (WordPress plugin PHP — focus `doge-pay/`)                      |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| `$planFile`     | `.cursor/plans/Doge-Pay_builder.plan.md`                                                       |
+| `$tasksRoot`    | `doge-pay/docs/tasks`                                                                               |
+| `$storyFile`    | напр. `…/backlog-stories/…/STORY-DOGEPAY-*.md` (`input_mode=backlog_story`)                            |
+| `$backlogIndex` | `doge-pay/docs/tasks/backlog-stories/INDEX.md`                                                      |
+| Окно flat       | `--write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`)                      |
+| Pipeline        | `doge-pay/docs/tasks/doge-pay-story-execution-pipeline.md`                                      |
+| Layout          | flat peer `doge-pay/` (own nested `.git`)                                              |
 
 
 ---
@@ -668,6 +679,7 @@ SSOT: guides/builder-artifact-dates.md
 | `amanita-arweave` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-arweave --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 | `connector` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project connector --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 | `amanita-system` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project amanita-system --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
+| `doge-pay` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project doge-pay --write-build-window --window-flat-start 1 --window-flat-end K` (`K` из `--list`) |
 
 
 1. В stdout после `ok build-window`: `**build_window_abs:`** / `**vscode_file_uri:`** — открыть из терминала (Cmd+click); `**quick_open_basename:`** или `**quick_open_pointer:`** (`latest-cursor-build-window.md` в `*-active-packages/`) — для **Cmd+P**; `**cursor_attach:`** — для P3. Symlink обновляется при каждой генерации. **Не** вставлять путь в Go-to-File целиком — `GPT UI/…` обрезается до `UI/docs/…`.
@@ -700,6 +712,7 @@ Ref: input_mode=requirement -> @$requirementDoc; input_mode=epic_story -> @$epic
 По skill/rule: шаг 0 — $verifyCmd из корня workspace; при FAIL — стоп. Загрузить @$executionSkillPath перед code changes (task README `Skill declared` overrides profile). Очередь YAML default (immutable pkg не переписывать). Все README из окна по порядку; bullrun-start + run-task; полные артефакты тасков. Claims из кода, не из памяти чата.
 
 P3 appendix (dates): gate/run-summary `Date:` — только post live-run; `$verifyDatesCmd` перед story Done.
+P3 Soft Done (fail-closed): after gate PASS / Soft Done on pipeline story — mirror `- **Status:**` into backlog source (`source:` / `decision_ref` in Meta). Without backlog mirror, story is NOT Soft Done for dashboard recount.
 ```
 
 
@@ -1033,7 +1046,7 @@ Product Story Done (AC/DoD) ≠ empty OPEN gap-list; report both explicitly.
 
 ### P8 — Commits
 
-После закрытия story wave: обновить [`spa-backlog-dashboard.md`](../../../spa-app/docs/tasks/spa-backlog-dashboard.md) если не сделано в P6 — [backlog-dashboard-maintenance.md](../workflow/backlog-dashboard-maintenance.md).
+После закрытия story wave: обновить [`spa-backlog-dashboard.md`](../../../spa-app/docs/tasks/spa-backlog-dashboard.md) если не сделано в P6 — [backlog-dashboard-maintenance.md](../workflow/backlog-dashboard-maintenance.md). Перед dashboard recount: backlog Status уже зеркалит Soft Done (см. P3 Soft Done mirror); иначе DESYNC — [backlog-dashboard-maintenance.md](../workflow/backlog-dashboard-maintenance.md) §Backlog↔epic Status.
 
 ```text
 @.cursor/skills/builder-session/SKILL.md
@@ -1043,6 +1056,7 @@ $anchor=
 
 Commits для scope anchor ($anchor).
 feat → test → docs; не коммить: docs/tasks/**, BULLRUN, acceptance-verification, run-summary без явной команды; push не делать.
+Before recount/dashboard: confirm backlog story Status mirrors pipeline Soft Done (source:/decision_ref).
 
 ```
 
@@ -1057,6 +1071,7 @@ feat → test → docs; не коммить: docs/tasks/**, BULLRUN, acceptance-
 - `$buildWindowFile` соответствует активному pkg
 - Не смешаны override-run и YAML default
 - В execution: `$planFile` + `$buildWindowFile`
+- После Soft Done волны: backlog Status mirrored; нет DESYNC backlog↔epic перед Soft-gate / dashboard
 
 
 
@@ -1069,6 +1084,8 @@ feat → test → docs; не коммить: docs/tasks/**, BULLRUN, acceptance-
 - P1 на сыром черновике → сначала PA; P1 не shape intake
 - PA смешан с P3 → разделить чаты (Studio PA vs Builder P1+)
 - Build / Execute plan на `*_builder.plan.md` → Cursor откроет «домашний» чат из локального registry, не активный project-чат; для fixed plans — только @attach + workflow §P3/P6 ([fixed-builder-plan-execution.md](../guides/fixed-builder-plan-execution.md))
+- P3 Soft Done без mirror backlog Status → ложный Soft open на recount; mirror обязателен
+- Смешивать в REQ шапке `Draft` (doc) и Soft program open/Done в одном `**Status:**` → две метки: `**REQ doc:**` · `**Program Soft:**`
 
 
 

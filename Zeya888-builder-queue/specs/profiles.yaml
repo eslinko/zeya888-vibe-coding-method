@@ -536,3 +536,26 @@ projects:
     execution_skill_primary: wordpress-pro
     execution_skill_fallback: python-pro
     execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md
+
+  # doge-pay = WordPress plugin (PHP); empty remote at bootstrap
+  doge-pay:
+    enabled: true
+    focus_folder: doge-pay
+    tasks_dir: doge-pay/docs/tasks
+    active_packages_dir: doge-pay-active-packages
+    current_pointer: doge-pay-active-package.current.yaml
+    build_windows_subdir: run-reports/doge-pay-build-windows
+    build_window_prefix: doge-pay-cursor-build-window
+    next_readme_dotfile: .doge-pay-next-readme
+    pkg_path_prefix: doge-pay/docs/tasks/
+    plan_file: .cursor/plans/Doge-Pay_builder.plan.md
+    pipeline_doc: doge-pay/docs/tasks/doge-pay-story-execution-pipeline.md
+    default_input_kind: backlog_story
+    input_package_yaml_key: doge_pay_input_package
+    artifact_kind: doge_pay_cursor_build_window
+    build_window_title: Doge-Pay Cursor build window
+    test_command: 'cd doge-pay && php -v'
+    stack_label: WordPress plugin (PHP)
+    execution_skill_primary: wordpress-pro
+    execution_skill_fallback: php-pro
+    execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md

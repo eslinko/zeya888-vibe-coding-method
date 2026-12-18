@@ -71,6 +71,9 @@ IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 i
   STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
   (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
+Resolve $tasksRoot (и $focusFolder) from docs/methodology/Zeya888-builder-queue/specs/profiles.yaml for $builderProject.
+$tasksRoot = tasks_dir профиля. Do NOT invent `{spa-app|landing|capybara}/docs/tasks` — use the profile field.
+
 Etalon INDEX structure: spa-app/docs/tasks/backlog-stories/early-signal-dashboard/INDEX.md
   (Admin queue + Product stories). Content of ADMIN-ESD-02/03/04 after M136–M140
   is ANTI-etalon — do not copy filled mockup/icon/API tables.
@@ -80,7 +83,7 @@ Etalon tech_first story shape: STORY-SPA-HL-02 (no Артборд; ui_scope: non
 Write into a NEW package only.
 
 ## Phase 0 — Package path (NEW, mandatory)
-Proposed path: `{spa-app|landing|capybara}/docs/tasks/backlog-stories/<kebab-slug>/`
+Proposed path: `$tasksRoot/backlog-stories/<kebab-slug>/`
 Slug from $featureSlug (expanded) or REQ title/id.
 Why: ADMIN set + stories; always NEW; never reuse.
 Table: | Decision | Path | Why |
@@ -109,7 +112,9 @@ ADMIN-05 does NOT create STORY files (Phase 3 already does). Layer 05 = L10N con
 ADMIN-06 = projected epic/wave/task sketch only; no folders, no execute.
 
 Proposed $dashboardFile delta:
-  spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md; capybara → capybara-mvp-dashboard.md.
+  Default: `$focusFolder/docs/tasks/{project}-mvp-dashboard.md`
+  (spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md; capybara → capybara-mvp-dashboard.md).
+  Dashboard ≠ $tasksRoot: always `{focus}/docs/tasks/…` even when tasks_dir is overridden.
 By package = NEW path.
 Remaining = ADMIN keys Todo + ui_first Draft (blocked on ADMIN-02) + tech_first Todo.
 Do not count ui_first as P1.3-ready.

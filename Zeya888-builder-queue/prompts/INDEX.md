@@ -8,6 +8,7 @@
 |-----------|-------|-----|
 | **architect/** | До PA / cross-project analytics / system map | [`architect/`](./architect/) |
 | **operator/** | Root OP bootstrap / wave / subagent overnight | [`operator/`](./operator/) |
+| **validator/** | Read-only transfer / consistency audits (VAL) | [`validator/`](./validator/) |
 | **migration/** | Быстрый restore контекста роли (BLD/VAL/OP) по `builder_project` | [`migration/`](./migration/) |
 | **training/** | Training dialogues (teaching; not operative) | [`training/`](./training/) |
 | **operator-wave** | P0–P8 + PA.1–PA.3 happy path fences | SSOT: [`../core/workflow.md`](../core/workflow.md) (не мигрировать сюда без явного решения) |
@@ -31,6 +32,7 @@
 | [`architect/ux-package-bootstrap-universal.md`](./architect/ux-package-bootstrap-universal.md) | UX dialog: `UX-PROMPTS.md` (post ADMIN-01) → ZIP пар артборд+спека; затем ADMIN-02 |
 | [`architect/req-to-frontend-mixed-package.md`](./architect/req-to-frontend-mixed-package.md) | FE mixed REQ → classify ui_first/tech_first; ADMIN projected + STORY in one NEW pkg |
 | [`architect/markstack-intake.md`](./architect/markstack-intake.md) | Residual / screens → Markstack L1→L1.5→L2 story intake (pre-Apply); guide [`../guides/markstack.md`](../guides/markstack.md) |
+| [`architect/inbound-development-kit-to-project-docs.md`](./architect/inbound-development-kit-to-project-docs.md) | Толстый inbound Development Kit → `{focus}/docs` + REQ + delivery + dashboard; inbound read-only; STORY via high-invent-risk proposal |
 
 **Method skills (Cursor):**  
 - **method-ops** — `.cursor/skills/zeya888/` — wipe restore / profiles / dual-sync / bridges (dialog **Zeya888**; not product `builder-session`). Console card **Zeya888** dual-`@` ops **+** Method Expert (compose bridge). Console UI: [`../tools/dialog-restore-console.html`](../tools/dialog-restore-console.html) — surface **Инициализация** / **Рабочие промпты**.  
@@ -49,6 +51,12 @@
 | [`operator/operator-identity-harvest.md`](./operator/operator-identity-harvest.md) | Универсальный harvest фокусных диалогов → evidence/dedup patch в `builder-operator-habits.mdc` |
 | [`operator/lightweight-followup-triage.md`](./operator/lightweight-followup-triage.md) | VAL: complexity gate PASS\|ESCALATE для low-complexity follow-up (no STORY) |
 | [`operator/lightweight-followup-author.md`](./operator/lightweight-followup-author.md) | После triage PASS: dual plans + LAUNCH (+ thin Task); BLD implement → VAL validate |
+
+## validator/
+
+| Prompt | Назначение |
+|--------|------------|
+| [`validator/inbound-kit-transfer-validation.md`](./validator/inbound-kit-transfer-validation.md) | VAL: ZIP kit vs `{focus}/docs` — purity + full nuance matching (crypto/UX/admin/settlement); loss matrix; no remediate |
 
 ## migration/
 

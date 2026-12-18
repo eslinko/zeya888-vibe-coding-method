@@ -21,7 +21,7 @@
 | Surface | UI label | Contents |
 |---------|----------|----------|
 | `init` (default) | **Инициализация** | Nested restore/fresh + init cards (Method/Root/O/V/…) + Post-init сверка |
-| `work` | **Рабочие промпты** | **Markstack** + **High invent-risk** spotlights (top) → Frequent (manual) → architect / operator / migration / ux / training |
+| `work` | **Рабочие промпты** | **Markstack** + **High invent-risk** + **Inbound Development Kit** spotlights (top) → Frequent (manual) → architect / operator / migration / ux / training |
 
 ## Init modes (только на surface=init)
 
@@ -38,7 +38,8 @@ Cards without extract (most **O**, `dogestonia-v`, `floou-v`, …): both modes s
 
 - **Markstack spotlight** (`#method-spotlight`, top of Work only): method pin — residual/screens → L1→L1.5→L2 stories; Guide / Prompt / **UX ZIP** links (`a.ms-doc-link`) **copy** workspace `@path` to clipboard and try `window.open` `_blank` (console stays open); UX ZIP = [`prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md`](../prompts/ux/ux_Browser_Render_to_Design_Review_BOOTSTRAP_v1.0_RU.md) (UX dialog → ZIP residual → Markstack); ⎘ copies short Markstack attach-fence only (not UX bootstrap).
 - **High invent-risk spotlight** (same `#method-spotlight`): proposal-on-disk + coverage matrix + OP approve before «запиши»; Guide link `guides/high-invent-risk-story-intake.md`; does **not** replace Markstack / fast-path. REQ→package cards in catalog paste the same IF STOP (after rebuild).
-- **Section jumps:** ▴ / ▾ on each spotlight head and each Work `section-bar` (`Частые…`, `prompts/<folder>/`) — anchors on headings (`#sec-markstack`, `#sec-high-invent-risk`, `h2.section-h[id=sec-…]`); sticky-header offset; ends disabled.
+- **Inbound Development Kit spotlight** (same `#method-spotlight`): толстый `docs/inbound for requirements/…` → `{focus}/docs` + REQ + delivery pointers; inbound read-only; Prompt `prompts/architect/inbound-development-kit-to-project-docs.md`; STORY only via high-invent-risk proposal.
+- **Section jumps:** ▴ / ▾ on each spotlight head and each Work `section-bar` (`Частые…`, `prompts/<folder>/`) — anchors on headings (`#sec-markstack`, `#sec-high-invent-risk`, `#sec-inbound-kit`, `h2.section-h[id=sec-…]`); sticky-header offset; ends disabled.
 - Cards rendered from `dialog-restore-work-catalog.js` (`window.ZEYA888_WORK_CATALOG`).
 - Each card: human blurb + `$params` + scrollable Copy-paste fence; ⎘ copies the fence only.
 - **Frequent** order = section order in `prompts-manual.md`.
@@ -126,9 +127,9 @@ Stores so pins survive **page reload** and (with Save) **Grok Build browser wipe
 ## Smoke
 
 - Header shows **Zeya888 Method** (not «Dialog console»).
-- Toggle surface init ↔ work; work shows Markstack + High invent-risk → Frequent then folder sections.
+- Toggle surface init ↔ work; work shows Markstack + High invent-risk + Inbound Development Kit → Frequent then folder sections.
 - Markstack Guide/Prompt click: toast with `@docs/methodology/…`; console page not replaced.
-- Work section ▴/▾: jumps to section **heading** below sticky toolbar (title fully visible; first card not clipped); Markstack ↔ High invent-risk ↔ Frequent ↔ `prompts/…`; first ▴ / last ▾ disabled.
+- Work section ▴/▾: jumps to section **heading** below sticky toolbar (title fully visible; first card not clipped); Markstack ↔ High invent-risk ↔ Inbound Kit ↔ Frequent ↔ `prompts/…`; first ▴ / last ▾ disabled.
 - Toggle restore ↔ fresh; V-with-extract: fresh has no `@dialog-restore-extracts`.
 - Copy uses the visible paste for the active mode (init) or work fence (work).
 - New profile: O+V bootstrap cards Copy works in **Запустить новый** before any extract exists.

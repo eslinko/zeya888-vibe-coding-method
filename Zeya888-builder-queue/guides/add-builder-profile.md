@@ -25,7 +25,7 @@ focus_folder: your_project  # путь от корня workspace; может о�
 
 **Правило:** по умолчанию `focus_folder` = `{profile_key}` (как `capybara/`, `scripts/`). Исключения (`spa` / `spa-app`, `zeya888` / `zeya888.me`, `gpt` / `GPT UI`) — явный `focus_folder` в intake → затем в `profiles.yaml`.
 
-**Nested `focus_folder` (allowed):** значение может содержать `/` (например `clients/Alvasar/backend` **или** `amanita/bot`). CLI joins `workspace_root / relative` — см. [`profiles-fields.md`](../specs/profiles-fields.md) §Nested paths. DOGEstonia classic peers remain flat. Nested is **not only** client tenancy ([`client-tenancy.md`](./client-tenancy.md)): also **nested peer monorepos** outside `clients/` (e.g. `amanita/*`) — **no** `clients.yaml` / Root card required. `test_command` must `cd` the nested path that owns the tooling (may differ slightly from `focus_folder`, e.g. Hardhat at `amanita/`). Derived `tasks_dir` = `{focus_folder}/docs/tasks` still applies (full relative from workspace root).
+**Nested `focus_folder` (allowed):** значение может содержать `/` (например `clients/Alvasar/backend` **или** `amanita/bot`). CLI joins `workspace_root / relative` — см. [`profiles-fields.md`](../specs/profiles-fields.md) §Nested paths. DOGEstonia classic peers remain flat. Nested is **not only** client tenancy ([`client-tenancy.md`](./client-tenancy.md)): also **nested peer monorepos** outside `clients/` (e.g. `amanita/*`) — **no** `clients.yaml` / Root card required. `test_command` must `cd` the nested path that owns the tooling (may differ slightly from `focus_folder`, e.g. Hardhat at `amanita/`). Derived `tasks_dir` = `{focus_folder}/docs/tasks` still applies as **default** (full relative from workspace root); explicit `tasks_dir` in `profiles.yaml` wins (e.g. `amanita-system` → `clients/tasks`).
 
 Чат-only fallback (без файла): те же два поля в сообщении; agent всё равно должен записать intake в `specs/profile-intakes/` до materialize.
 
@@ -34,7 +34,7 @@ focus_folder: your_project  # путь от корня workspace; может о�
 | Поле | Правило |
 |------|---------|
 | `focus_folder` | из intake (обязателен); иначе `{profile_key}` |
-| `tasks_dir` | `{focus_folder}/docs/tasks` |
+| `tasks_dir` | `{focus_folder}/docs/tasks` — **default only**; always read the real field from `profiles.yaml`. Overrides (do not invent `{focus}/docs/tasks`): `gpt` → `GPT UI/docs/analysis/tasks`; `amanita-system` → `clients/tasks`. Dashboard stays `{focus}/docs/tasks/…` even when `tasks_dir` differs. |
 | `plan_file` | `.cursor/plans/{TitleCase(profile_key)}_builder.plan.md` |
 | `pipeline_doc` | `{tasks_dir}/{profile_key}-story-execution-pipeline.md` |
 | `active_packages_dir` | `{profile_key}-active-packages` |

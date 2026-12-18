@@ -73,12 +73,15 @@ IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 i
   STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
   (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
+Resolve $tasksRoot (и $focusFolder) from docs/methodology/Zeya888-builder-queue/specs/profiles.yaml for $builderProject.
+$tasksRoot = tasks_dir профиля. Do NOT invent `{spa-app|landing}/docs/tasks` — use the profile field.
+
 Etalon structure: spa-app/docs/tasks/backlog-stories/public-home/ADMIN-PH-01…06
 (+ PRODUCT-BRIEF.md, INDEX.md). Match Meta/Depends/Blocks/Skill/Deliverable/Acceptance/Как выполнять.
 Etalon = structure only — write into a NEW package, never into public-home.
 
 ## Phase 0 — Package path (NEW, mandatory)
-Proposed path: `{spa-app|landing}/docs/tasks/backlog-stories/<kebab-slug>/`
+Proposed path: `$tasksRoot/backlog-stories/<kebab-slug>/`
 Slug from $featureSlug (expanded) or REQ title/id.
 Why: UI ADMIN set is large; always NEW; never reuse.
 Table: | Decision | Path | Why |
@@ -95,7 +98,10 @@ Decision must be `new`. Override to existing path ONLY if operator explicitly or
 | Layer | Include? (yes / omit+why) | Skill | Depends | Blocks | Proposed filename |
 01…06 + BRIEF + INDEX. Default = all six ADMIN; omit only with explicit why (e.g. no new icons).
 Include Phase 0 package path in the plan summary.
-Proposed $dashboardFile delta (spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md):
+Proposed $dashboardFile delta:
+  Default: `$focusFolder/docs/tasks/{project}-mvp-dashboard.md`
+  (spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md).
+  Dashboard ≠ $tasksRoot: always `{focus}/docs/tasks/…` even when tasks_dir is overridden.
 By package = NEW path; Remaining = ADMIN keys Todo / «ADMIN package Todo»; §Now = package path + ADMIN-01 next.
 Do not count STORY as Done (stories do not exist yet).
 Canon: docs/methodology/Zeya888-builder-queue/workflow/backlog-dashboard-maintenance.md
@@ -172,13 +178,16 @@ IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 i
   STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
   (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
+Resolve $tasksRoot (и $focusFolder) from docs/methodology/Zeya888-builder-queue/specs/profiles.yaml for $builderProject.
+$tasksRoot = tasks_dir профиля. Do NOT invent `{spa-app|landing}/docs/tasks` — use the profile field.
+
 Etalon structure: spa-app/docs/tasks/backlog-stories/public-home/ADMIN-PH-03…06
 (+ PRODUCT-BRIEF.md, INDEX.md). Match Meta/Depends/Blocks/Skill/Deliverable/Acceptance/Как выполнять
 for included layers. Etalon = structure only — write into a NEW package, never into public-home.
 Layers 01–02 are OMITTED (why: UX artboards+specs already provided as prompt inputs).
 
 ## Phase 0 — Package path (NEW, mandatory)
-Proposed path: `{spa-app|landing}/docs/tasks/backlog-stories/<kebab-slug>/`
+Proposed path: `$tasksRoot/backlog-stories/<kebab-slug>/`
 Slug from $featureSlug (expanded) or REQ title/id.
 Why: UI ADMIN set is large; always NEW; never reuse.
 Table: | Decision | Path | Why |
@@ -204,7 +213,10 @@ Default omit: ADMIN-01 (why: UX prompts not needed — artboards+specs already i
 Further omit (e.g. no new icons) only with explicit why.
 First executable layer = ADMIN-03. Depends for 03: PRODUCT-BRIEF + UX inventory (no Depends on 01/02).
 Include Phase 0 package path in the plan summary.
-Proposed $dashboardFile delta (spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md):
+Proposed $dashboardFile delta:
+  Default: `$focusFolder/docs/tasks/{project}-mvp-dashboard.md`
+  (spa → spa-mvp-dashboard.md; landing → landing-mvp-dashboard.md).
+  Dashboard ≠ $tasksRoot: always `{focus}/docs/tasks/…` even when tasks_dir is overridden.
 By package = NEW path; Remaining = ADMIN-03…06 Todo / «ADMIN package Todo»;
 §Now = package path + ADMIN-03 next.
 Do not count STORY as Done (stories do not exist yet).

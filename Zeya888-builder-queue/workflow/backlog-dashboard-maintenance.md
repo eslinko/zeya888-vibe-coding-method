@@ -38,7 +38,9 @@ Related upstream (типично): `bullrun-launch-index.md`, `backlog-stories/I
 ## Checklist (per close / status change)
 
 1. Story/REQ/doc-task file: Status / AC
-2. Package `INDEX.md` (если story)
+1b. **Mirror:** if Soft Done on pipeline story — sync `- **Status:**` into backlog source (`source:` / `decision_ref`)
+1c. **DESYNC check:** backlog Status vs epic twin Status (см. §Backlog↔epic Status)
+2. Package `INDEX.md` (если story) — Soft #N / Gx PASS только при 0 Todo в package backlog и нет DESYNC
 3. Root `backlog-stories/INDEX.md` (если есть)
 4. `bullrun-launch-index.md` registry (если профиль использует)
 5. Recount **Done / Todo / Deferred** (+ REQ/doc-task в active totals)
@@ -76,6 +78,23 @@ Formula: `filled = round(12 * done / active_total)` (clamp 0…12), где `acti
 4. `bullrun-launch-index.md` (если есть)
 5. `{project}-{scopeId}-dashboard.md` (derived snapshot)
 6. `backlog-dashboard.html` / embedded JSON (derived ×2 — lowest priority)
+
+## Backlog↔epic Status
+
+Primary recount of Soft open/closed for stories = backlog file `- **Status:**` under `$tasksRoot/backlog-stories/`.
+
+**DESYNC (fail-closed):** if an epic pipeline twin exists (`source:` / `decision_ref` / `epics/**/stories/STORY-*/STORY-*.md`) and its `- **Status:**` **diverges** from backlog → report **DESYNC**; do **not** invent Soft open or Soft closed until Status is mirrored. Gate PASS / pipeline Done Soft alone is not enough to mark Soft Done on dashboard while backlog still says Todo.
+
+**Package Soft PASS:** do not write Soft #N / Gx PASS (or «package Done Soft») while any story Status in that package backlog is Todo, or while DESYNC is open for any story in the package.
+
+**REQ header (doc vs program):** do not mix requirement-document Draft with Soft program state in one `**Status:**` line. Use:
+
+```text
+**REQ doc:** Draft | Accepted | …
+**Program Soft:** open | Done Soft (Gx / Soft #N) · Soft≠Live …
+```
+
+Incident / etalon: [`clients/docs/analysis/2026-12-13-1216-handoff-zeya888-backlog-epic-status-desync.md`](../../../../clients/docs/analysis/2026-12-13-1216-handoff-zeya888-backlog-epic-status-desync.md).
 
 ## What not to put in dashboard
 

@@ -229,7 +229,7 @@ body.surface-work #init-mode-toggle { display: none; }
   Пины: browser + <code>Save pins</code> → <code>dialog-restore-pins.local.js</code> в <code>tools/</code> (переживает wipe Grok Build).
 </div>
 <div class="how surface-only-work">
-  <strong>Как (work):</strong> сверху spotlight <strong>Markstack</strong> и <strong>High invent-risk</strong>, затем <strong>Pinned</strong>, частые snip’ы и папки <code>prompts/</code>.
+  <strong>Как (work):</strong> сверху spotlight <strong>Markstack</strong>, <strong>High invent-risk</strong> и <strong>Inbound Development Kit</strong>, затем <strong>Pinned</strong>, частые snip’ы и папки <code>prompts/</code>.
   В карточке — пояснение параметров + scrollable промпт; ⎘ копирует fence; ☆ — pin.
   Каталог: <code>dialog-restore-work-catalog.js</code> (rebuild: <code>build-dialog-restore-work-catalog.py</code>).
   Пины: <code>Save pins</code> → сохрани файл рядом с HTML, чтобы не потерять после reset браузера.
@@ -282,6 +282,36 @@ Run Markstack intake (docs-only until «запиши»).
 @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
 
 Run high invent-risk intake before materialize (proposal-on-disk + coverage matrix + OP approve).
+</pre>
+    </div>
+  </div>
+  <div class="spotlight details-card" data-title="Inbound Development Kit" style="margin-top:12px">
+    <div class="spotlight-head">
+      <h2 class="spotlight-title" id="sec-inbound-kit">Inbound Development Kit</h2>
+      <span class="badge">Method</span>
+      <span class="spotlight-tag">kit → {focus}/docs + REQ + dashboard</span>
+      <div class="section-jumps" role="group" aria-label="Секции">
+        <button type="button" class="sec-jump" data-dir="-1" aria-label="Предыдущая секция">▴</button>
+        <button type="button" class="sec-jump" data-dir="1" aria-label="Следующая секция">▾</button>
+      </div>
+      <button type="button" class="copy" title="Copy inbound kit attach" aria-label="Copy" data-copy="inbound-kit-spotlight">⎘</button>
+    </div>
+    <div class="spotlight-body">
+      <p>Толстый <code>docs/inbound for requirements/…</code> Development Kit → канон в <code>{focus}/docs/</code> (REQ + delivery + pointers); inbound read-only; STORY только через high-invent-risk proposal. Не invent product code.</p>
+      <ul class="spotlight-links">
+        <li><span class="lbl">Prompt</span><a class="ms-doc-link" href="../prompts/architect/inbound-development-kit-to-project-docs.md" data-ws-path="docs/methodology/Zeya888-builder-queue/prompts/architect/inbound-development-kit-to-project-docs.md" title="Клик — копировать @path (+ открыть в новой вкладке)">prompts/architect/inbound-development-kit-to-project-docs.md</a></li>
+        <li><span class="lbl">Etalon</span><a class="ms-doc-link" href="../../../../doge-pay/docs/analysis/2026-12-18-inbound-kit-process-context-lock.md" data-ws-path="doge-pay/docs/analysis/2026-12-18-inbound-kit-process-context-lock.md" title="Клик — копировать @path (+ открыть в новой вкладке)">doge-pay … context-lock</a></li>
+        <li><span class="lbl">Invent-risk</span><a class="ms-doc-link" href="../guides/high-invent-risk-story-intake.md" data-ws-path="docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md" title="Клик — копировать @path (+ открыть в новой вкладке)">guides/high-invent-risk-story-intake.md</a></li>
+      </ul>
+      <pre class="paste paste-sr" id="pre-inbound-kit-spotlight">@.cursor/rules/analysis.mdc
+@docs/methodology/Zeya888-builder-queue/prompts/architect/inbound-development-kit-to-project-docs.md
+@docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
+$builderProject=
+$focusFolder=
+$inboundKit=
+
+Architect — inbound Development Kit → project docs SSOT.
+Inbound READ-ONLY. No plugin code. No STORY without proposal+OP approve.
 </pre>
     </div>
   </div>
@@ -1933,6 +1963,64 @@ Load that extract. Apply ## Context transfer and ## Starting focus packet → Ov
 @docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
 
 builder_project: amanita-system
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
+<details class="card" data-title="Doge-Pay O" data-role="O" id="doge-pay-o">
+  <summary>
+    <span class="name">Doge-Pay O</span>
+    <span class="badge">O</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="doge-pay-o">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-doge-pay-o">@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: doge-pay
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-doge-pay-o-bootstrap" hidden>@.cursor/skills/orchestrator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: doge-pay
+focus_role: orchestrator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для orchestrator-роли.
+Load orchestrator skill role-lock; then role-bootstrap restore packet.
+</pre>
+  </div>
+</details>
+<details class="card" data-title="Doge-Pay V" data-role="V" id="doge-pay-v">
+  <summary>
+    <span class="name">Doge-Pay V</span>
+    <span class="badge">V</span>
+    <button type="button" class="copy" title="Copy prompt" aria-label="Copy" data-copy="doge-pay-v">⎘</button>
+  </summary>
+  <div class="body">
+    <pre class="paste paste-restore" id="pre-doge-pay-v">@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: doge-pay
+focus_role: validator
+workspace_root: /Users/eslinko/Development/DOGEstonia
+
+Запусти migration bootstrap строго для validator-роли.
+Load validator skill role-lock; then role-bootstrap restore packet.
+</pre>
+    <pre class="paste paste-bootstrap" id="pre-doge-pay-v-bootstrap" hidden>@.cursor/skills/validator/SKILL.md
+@docs/methodology/Zeya888-builder-queue/prompts/migration/migration-role-bootstrap.md
+
+builder_project: doge-pay
 focus_role: validator
 workspace_root: /Users/eslinko/Development/DOGEstonia
 

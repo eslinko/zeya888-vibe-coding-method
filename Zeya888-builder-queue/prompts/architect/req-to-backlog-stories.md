@@ -47,13 +47,16 @@ IF high invent-risk (crypto/auth/one-shot token/fail-closed URL/dual Sign / P3 i
   STOP materialize; follow @docs/methodology/Zeya888-builder-queue/guides/high-invent-risk-story-intake.md
   (proposal-on-disk + coverage matrix + OP approve) before «запиши».
 
-Etalon: 1–2 соседних STORY-*.md в backlog-stories/ этого проекта (+ INDEX если есть).
+Resolve $tasksRoot (и $focusFolder) from docs/methodology/Zeya888-builder-queue/specs/profiles.yaml for $builderProject.
+$tasksRoot = tasks_dir профиля. Do NOT invent `{project}/docs/tasks` — use the profile field.
+
+Etalon: 1–2 соседних STORY-*.md в $tasksRoot/backlog-stories/ (+ INDEX если есть).
 Gateway/identity/spa naming — по конвенции проекта (STORY-GW-* / STORY-IDS-* / STORY-SPA-*).
 
 ## Phase 0 — Package resolve (обязателен)
-1) List `{project}/docs/tasks/backlog-stories/` (+ root INDEX / per-package INDEX if any).
+1) List `$tasksRoot/backlog-stories/` (+ root INDEX / per-package INDEX if any).
 2) Reuse candidate ONLY if folder/INDEX clearly matches REQ topic (name overlap / same feature) and is not an unrelated epic package.
-3) Else NEW: `backlog-stories/<kebab-slug-from-REQ-title-or-id>/`.
+3) Else NEW: `$tasksRoot/backlog-stories/<kebab-slug-from-REQ-title-or-id>/`.
 4) Table before stories:
 | Decision (reuse|new) | Path | Why |
 
@@ -69,7 +72,8 @@ Skills: подобрать реальный skill path из профиля пр�
 - Confirm Phase 0 path; INDEX rows (key | status Todo | depends).
 - Proposed root backlog-stories/INDEX.md rows if that file exists.
 - Proposed $dashboardFile delta (By package / Remaining / §Now) — in chat only.
-  Default: `{focus}/docs/tasks/{project}-mvp-dashboard.md` (spa → spa-mvp-dashboard.md).
+  Default: `$focusFolder/docs/tasks/{project}-mvp-dashboard.md` (spa → spa-mvp-dashboard.md).
+  Dashboard ≠ $tasksRoot: always `{focus}/docs/tasks/…` even when tasks_dir is overridden.
   Canon: docs/methodology/Zeya888-builder-queue/workflow/backlog-dashboard-maintenance.md
 - Не activate pkg-*.yaml; не трогать current.yaml; не edit dashboard until «запиши».
 
@@ -103,6 +107,7 @@ Do not suggest «run P1.3» / «copy PA.3» until operator go-ahead.
 ## Примечания (не в copy-paste)
 
 - Связанные: [`parent-requirement-to-project-reqs.md`](./parent-requirement-to-project-reqs.md) (раньше), [`target-tech-architecture.md`](./target-tech-architecture.md) (REQ and/or stories → target tech; packaging — пакет тем), [`req-to-ui-admin-layers.md`](./req-to-ui-admin-layers.md) (UI ADMIN only), [`req-to-frontend-mixed-package.md`](./req-to-frontend-mixed-package.md) (FE mixed).
+- **`$tasksRoot`:** всегда `tasks_dir` из [`../../specs/profiles.yaml`](../../specs/profiles.yaml). Split example `amanita-system`: stories/pkg → `clients/tasks/backlog-stories/`; dashboard → `clients/docs/tasks/amanita-system-*-dashboard.md`.
 - **Advisory:** live residual / screens → layered L1→L1.5→L2 before Apply — [`markstack-intake.md`](./markstack-intake.md) ([`guides/markstack.md`](../../guides/markstack.md)); не путать с post-Done lightweight-followup.
 - Dashboard: [`../../workflow/backlog-dashboard-maintenance.md`](../../workflow/backlog-dashboard-maintenance.md).
 - После materialize оператор сам запускает PA.3/P1.3 — этот промпт их не копирует в ответ по умолчанию.

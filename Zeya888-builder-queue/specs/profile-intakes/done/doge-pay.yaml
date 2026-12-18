@@ -1,0 +1,15 @@
+# Profile intake — doge-pay (WordPress plugin)
+# Remote: https://github.com/DOGE-Complaints/doge-pay.git (empty at bootstrap)
+# profile_key = focus_folder = doge-pay/
+
+profile_key: doge-pay
+focus_folder: doge-pay
+plan_title_case: Doge-Pay
+
+stack_label: "WordPress plugin (PHP)"
+execution_skill_primary: wordpress-pro
+execution_skill_fallback: php-pro
+execution_skill_path: .cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md
+test_command: "cd doge-pay && php -v"
+default_input_kind: backlog_story
+has_ux_pipeline: false

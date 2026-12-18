@@ -8,6 +8,21 @@
 
 ---
 
+## Inbound Development Kit → project docs
+
+**Когда:** в `docs/inbound for requirements/` лежит полный kit; нужен канон в `{focus}/docs/` без invent code/STORY.  
+**Параметры:** `$builderProject` · `$focusFolder` · `$inboundKit`.
+
+```text
+Inbound Kit → project docs:
+@$inboundKit read-only · $builderProject · $focusFolder
+phases: lock → tree/U2 → coverage → волны A/B/C → drift §V → (later) proposal
+no PHP invent · Soft≠Live · STORY only after high-invent-risk approve
+full: @docs/methodology/Zeya888-builder-queue/prompts/architect/inbound-development-kit-to-project-docs.md
+```
+
+---
+
 ## Стори-wave · 3 слоя · без отдельных REQ
 
 **Когда:** функционал уже обсудили в чате; нужны STORY + nested tech + Nested T/Code Facts в одних файлах, без child REQ.  

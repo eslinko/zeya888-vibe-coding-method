@@ -17,7 +17,7 @@ PROMPTS = METHOD / "prompts"
 OUT_JS = TOOLS / "dialog-restore-work-catalog.js"
 MANUAL = PROMPTS / "architect" / "prompts-manual.md"
 
-CATEGORIES = ("architect", "operator", "migration", "ux", "training")
+CATEGORIES = ("architect", "operator", "validator", "migration", "ux", "training")
 SKIP_NAMES = {
     "INDEX.md",
     "prompts-manual.md",

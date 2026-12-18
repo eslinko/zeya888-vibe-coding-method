@@ -1,5 +1,33 @@
 # Changelog — Zeya888 Builder Queue
 
+## 1.4.99 — 2026-12-18
+
+- Validator: [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) — kit ZIP vs project docs purity + full nuance loss matrix (crypto/web3/UX/admin/settlement)
+
+## 1.4.98 — 2026-12-18
+
+- Process: inbound Development Kit → `{focus}/docs` + REQ + dashboard (etalon `doge-pay`); prompt [`inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md)
+- Dialog-restore Work: spotlight **Inbound Development Kit**; Frequent snip in [`prompts-manual.md`](./prompts/architect/prompts-manual.md)
+- Etalon artifacts: `doge-pay/docs/requirements/01–05`, delivery/ux/reference pointers, coverage + story proposal (await OP)
+
+## 1.4.97 — 2026-12-18
+
+- Profile: **`doge-pay`** bootstrap — WordPress plugin (PHP); focus `doge-pay/`; remote https://github.com/DOGE-Complaints/doge-pay.git (empty at clone); pkg-000000 t00 marker; `ok 1 paths`
+- Intake archived: [`specs/profile-intakes/done/doge-pay.yaml`](./specs/profile-intakes/done/doge-pay.yaml)
+- Contract / plan / console: [`doge-pay-operator-contract.md`](./contracts/doge-pay-operator-contract.md) · [`.cursor/plans/Doge-Pay_builder.plan.md`](../../.cursor/plans/Doge-Pay_builder.plan.md) · workflow-console v1.2.31 · dialog-restore `doge-pay-o` / `doge-pay-v`
+
+## 1.4.96 — 2026-12-13
+
+- Process: backlog↔epic Status — mirror Soft Done into backlog after P3 gate PASS; recount DESYNC fail-closed; package Soft PASS only if 0 Todo in package backlog; REQ header `REQ doc` vs `Program Soft` ([`workflow.md`](./core/workflow.md), [`backlog-dashboard-maintenance.md`](./workflow/backlog-dashboard-maintenance.md), [`build-scope-dashboard-prompt.md`](./workflow/build-scope-dashboard-prompt.md), habits)
+- Etalon: [`REQ-AMS-02`](../../clients/requirements/REQ-AMS-02-site-provisioning-temp-address-launch.md) header split; handoff [`2026-12-13-1216-handoff-zeya888-backlog-epic-status-desync.md`](../../clients/docs/analysis/2026-12-13-1216-handoff-zeya888-backlog-epic-status-desync.md)
+- New: append-only [`WORKLOG.md`](./WORKLOG.md)
+
+## 1.4.95 — 2026-12-11
+
+- FP1: architect story-intake prompts resolve backlog via `$tasksRoot` (`tasks_dir` from `profiles.yaml`), not hardcoded `{project}/docs/tasks/` — [`req-to-backlog-stories.md`](./prompts/architect/req-to-backlog-stories.md), [`req-to-frontend-mixed-package.md`](./prompts/architect/req-to-frontend-mixed-package.md), [`req-to-ui-admin-layers.md`](./prompts/architect/req-to-ui-admin-layers.md)
+- Dashboard stays `{focus}/docs/tasks/…` even when `tasks_dir` overridden (`amanita-system`: stories `clients/tasks`, dashboard `clients/docs/tasks`)
+- Sync: [`dialog-restore-work-catalog.js`](./tools/dialog-restore-work-catalog.js) paste Phase 0; [`build-scope-dashboard-prompt.md`](./workflow/build-scope-dashboard-prompt.md) Discover; [`add-builder-profile.md`](./guides/add-builder-profile.md) override note
+
 ## 1.4.94 — 2026-12-08
 
 - Bridge: Method Expert compose into method-ops chat **Zeya888** — Expert bridge section in [`zeya888` skill](./integration/cursor-skills/zeya888/SKILL.md); dual-`@` on restore card `id=zeya888`; dual-load note on Method Expert; thin INDEX / 01b / human-entry §6b

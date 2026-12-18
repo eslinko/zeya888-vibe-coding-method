@@ -497,8 +497,8 @@
       </div>
       <div class="header__pills">
         <span class="pill">Theme: Dark + DOGE</span>
-        <span class="pill">v1.2.30</span>
-        <span class="pill">2026-11-26</span>
+        <span class="pill">v1.2.31</span>
+        <span class="pill">2026-12-18</span>
       </div>
     </header>
 
@@ -511,7 +511,7 @@
 
   <script>
     // zeya888 omitted: profiles.yaml enabled:false (zeya888.me Absent). PROJECT_PROFILES.zeya888 kept as historical footprint.
-    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave', 'connector', 'amanita-system']; // amanita-bot..arweave = blockchain under amanita/; amanita-system = WP kit under clients/ (Alvasar OOS); connector = doge-connector
+    const BUILDER_PROJECTS = ['gateway', 'gpt', 'identity', 'spa', 'scripts', 'capybara', 'landing', 'arweave', 'dogestonia', 'aibridge', 'zeya888-brand', 'threads', 'floou', 'alvasar-backend', 'alvasar-ui', 'alvasar-gpt', 'telegram', 'amanita-bot', 'amanita-contracts', 'amanita-scripts', 'amanita-arweave', 'connector', 'amanita-system', 'doge-pay']; // amanita-bot..arweave = blockchain under amanita/; amanita-system = WP kit under clients/ (Alvasar OOS); connector = doge-connector; doge-pay = WP plugin
 
     const PROJECT_PROFILES = {
       gateway: {
@@ -777,6 +777,17 @@
         execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md',
         hasUxPipeline: false,
         backlog_index: 'clients/tasks/backlog-stories/INDEX.md',
+      },
+      'doge-pay': {
+        project: 'doge-pay',
+        tasks_dir: 'doge-pay/docs/tasks',
+        current_pointer: 'doge-pay-active-package.current.yaml',
+        plan_file: '.cursor/plans/Doge-Pay_builder.plan.md',
+        pipeline_doc: 'doge-pay/docs/tasks/doge-pay-story-execution-pipeline.md',
+        execution_skill_primary: 'wordpress-pro',
+        execution_skill_path: '.cursor/skills/sources/jeffallan-claude-skills/skills/wordpress-pro/SKILL.md',
+        hasUxPipeline: false,
+        backlog_index: 'doge-pay/docs/tasks/backlog-stories/INDEX.md',
       },
     };
 

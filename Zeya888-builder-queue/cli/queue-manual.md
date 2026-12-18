@@ -523,6 +523,22 @@ python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --pr
 
 `K` — из `--list`. Tests: `cd clients && python3 -I -B templates/tools/system-check.py`. Pipeline — [amanita-system-story-execution-pipeline.md](../../../clients/tasks/amanita-system-story-execution-pipeline.md).
 
+## 5v. Профиль `doge-pay` (WordPress plugin PHP — focus `doge-pay/`)
+
+`--project doge-pay` — активен. Active pkg: `pkg-000000-20261218-bootstrap` → **ok 1 paths** (profile marker). Контракт: [doge-pay-operator-contract.md](../contracts/doge-pay-operator-contract.md). Runtime plan: `.cursor/plans/Doge-Pay_builder.plan.md`. **Fixed plan:** @attach + workflow §P3/P6 — не Build на файле. **Next:** author `STORY-DOGEPAY-*` → P1.3. Own nested `.git` (https://github.com/DOGE-Complaints/doge-pay.git; empty at bootstrap).
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project doge-pay --verify
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project doge-pay --list
+```
+
+```bash
+python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project doge-pay \
+  --write-build-window --window-flat-start 1 --window-flat-end K
+```
+
+`K` — из `--list`. Tests: `cd doge-pay && php -v`. Pipeline — [doge-pay-story-execution-pipeline.md](../../../doge-pay/docs/tasks/doge-pay-story-execution-pipeline.md).
+
 ## 6. Профиль `taxonomy` (queueless meta-script)
 
 **Taxonomy Cycle Builder** — ручной цикл обновления меток (телеметрия → решения → патчи gateway + spa). **Не** pkg-очередь: нет `--list`, `--write-build-window`, `pkg-*.yaml`.

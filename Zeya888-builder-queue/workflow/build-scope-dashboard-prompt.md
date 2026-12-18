@@ -68,12 +68,13 @@ $scope = <operator, e.g. MVP>
 
 Прочитай с диска (только то, что существует; не выдумывай пути):
 
-1. Profile: `focus_folder`, `tasks_dir` из `profiles.yaml` для `$builderProject`.
+1. Profile: `focus_folder`, `tasks_dir` из `profiles.yaml` для `$builderProject`. `$tasksRoot` = `tasks_dir`.
 2. Backlog:
-   - `{focus}/docs/tasks/backlog-stories/INDEX.md` (или под `$tasksRoot`, если backlog там)
-   - каждый package `…/backlog-stories/*/INDEX.md`
+   - `$tasksRoot/backlog-stories/INDEX.md` (не invent `{focus}/docs/tasks/backlog-stories/` — только `tasks_dir`)
+   - каждый package `$tasksRoot/backlog-stories/*/INDEX.md`
+   - IF epic pipeline twin exists AND `- **Status:**` diverge from backlog → report **DESYNC**; do not invent Soft open/closed ([backlog-dashboard-maintenance.md](./backlog-dashboard-maintenance.md) §Backlog↔epic Status). Package Soft PASS only if 0 Todo in package backlog.
 3. Bullrun / launch index: `{tasks_dir}/bullrun-launch-index.md` или `{focus}/docs/tasks/bullrun-launch-index.md`
-4. Requirements: `{focus}/docs/requirements/**` — поле **Status** в каждом REQ (если каталог есть)
+4. Requirements: `{focus}/docs/requirements/**` — `**REQ doc:**` / `**Program Soft:**` (или legacy Status); не читать Draft doc как Soft open
 5. Doc-tasks: файлы `DOC-TASK-*` в backlog packages / analysis audit scope (если есть)
 6. Epics: Meta Status в epic md (compact) — **не** разворачивай все stories
 7. Существующий `$dashboardFile`; иначе legacy `{project}-backlog-dashboard.md`

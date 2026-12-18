@@ -45,6 +45,8 @@ flowchart TB
 
 | Файл | Роль |
 |------|------|
+| [`WORKLOG.md`](./WORKLOG.md) | Append-only method change log (one row per change) |
+| [`VERSION`](./VERSION) · [`CHANGELOG.md`](./CHANGELOG.md) | Method version |
 | [`core/session-starter.md`](./core/session-starter.md) | Phase 0 onboarding, OPERATOR CONFIG |
 | [`core/workflow.md`](./core/workflow.md) | Короткие промпты **PA**, P1–P8 |
 | [`core/workflow-legacy.md`](./core/workflow-legacy.md) | Полные self-contained промпты |
@@ -66,6 +68,8 @@ flowchart TB
 | [`prompts/architect/ux-package-bootstrap-universal.md`](./prompts/architect/ux-package-bootstrap-universal.md) | UX dialog: `UX-PROMPTS.md` → ZIP артборд+companion `.md` (post ADMIN-01 / pre ADMIN-02) |
 | [`prompts/architect/req-to-frontend-mixed-package.md`](./prompts/architect/req-to-frontend-mixed-package.md) | Post-REQ: FE mixed → classify ui_first/tech_first; ADMIN projected + STORY (plan → materialize) |
 | [`prompts/architect/markstack-intake.md`](./prompts/architect/markstack-intake.md) | Residual → Markstack L1→L1.5→L2 story intake (pre-Apply) |
+| [`prompts/architect/inbound-development-kit-to-project-docs.md`](./prompts/architect/inbound-development-kit-to-project-docs.md) | Inbound Development Kit → `{focus}/docs` + REQ + dashboard; inbound read-only |
+| [`prompts/validator/inbound-kit-transfer-validation.md`](./prompts/validator/inbound-kit-transfer-validation.md) | VAL audit: kit ZIP vs project docs — purity + nuance loss matrix (crypto/web3/UX/settlement) |
 | [`prompts/operator/operator-root-start.md`](./prompts/operator/operator-root-start.md) | Root OP bootstrap: project only → session bind |
 | [`prompts/operator/operator-root-wave.md`](./prompts/operator/operator-root-wave.md) | Root OP: stories → wave plan + handoff packets (BLD/VAL) |
 | [`prompts/operator/operator-root-subagent-run.md`](./prompts/operator/operator-root-subagent-run.md) | Root OP Phase B: profile + queueSpec → OP-*.plan.md + two subagents overnight |
@@ -117,6 +121,7 @@ flowchart TB
 | [`contracts/amanita-arweave-operator-contract.md`](./contracts/amanita-arweave-operator-contract.md) | Operator contract для `builder_project: amanita-arweave` (nested peer `amanita/arweave-uploader/`; not clients.yaml) |
 | [`contracts/connector-operator-contract.md`](./contracts/connector-operator-contract.md) | Operator contract для `builder_project: connector` (focus `doge-connector/`; Vite+TS MetaMask/Arweave) |
 | [`contracts/amanita-system-operator-contract.md`](./contracts/amanita-system-operator-contract.md) | Operator contract для `builder_project: amanita-system` (WP/Woo LLM kit `clients/`; ≠ blockchain amanita-*; Alvasar OOS) |
+| [`contracts/doge-pay-operator-contract.md`](./contracts/doge-pay-operator-contract.md) | Operator contract для `builder_project: doge-pay` (WordPress plugin PHP; focus `doge-pay/`) |
 | [`guides/client-tenancy.md`](./guides/client-tenancy.md) | Nested client tenancy under `clients/<Client>/` + portable plans |
 | [`specs/clients.yaml`](./specs/clients.yaml) | Client → profiles registry (pilot: alvasar) |
 | [`prompts/architect/client-product-root-orientation.md`](./prompts/architect/client-product-root-orientation.md) | Read-only client root orientation (`$clientId`); not DOGE classic-four |
